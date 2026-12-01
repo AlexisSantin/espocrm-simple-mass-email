@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "{usedInWindow} su {limit} usati nelle ultime 24 ore",
+        "progressNext": "Prossimo invio possibile: {date}",
+        "progressDays": "Circa {daysLeft} giorno/i rimanente/i",
+        "Send now": "Invia ora",
+        "Cancel schedule": "Annulla la pianificazione",
+        "Pause": "Metti in pausa",
+        "campaignRequiredHint": "Il tuo ruolo richiede una campagna che puoi modificare.",
+        "Later": "Più tardi"
+    },
+    "messages": {
+        "confirmSend": "L'email sarà inviata ora a tutti i destinatari. Continuare?",
+        "templateLoadError": "Impossibile caricare il contenuto dell'email.",
+        "templateSaveError": "Impossibile salvare il contenuto dell'email.",
+        "testEmailError": "Impossibile inviare l'email di prova.",
+        "confirmSendPersonal": "L'email partirà dal tuo account personale, al massimo {limit} ogni 24 ore, fino a raggiungere tutti i destinatari. Continuare?",
+        "accountNotUsable": "Questo account email personale non può inviare: verifica che sia attivo e che il suo SMTP sia configurato.",
+        "dailyLimitReached": "Il limite di questo account nelle 24 ore è stato raggiunto.",
+        "sendingSuspendedAccount": "L'invio di {link} è sospeso: l'account email personale non è più utilizzabile. Correggi l'account, poi invia di nuovo l'email massiva per riprendere.",
+        "sendingSuspendedSmtp": "L'invio di {link} è sospeso: il server SMTP continua a rifiutare le email. Controlla l'account, poi invia di nuovo l'email massiva per riprendere.",
+        "sendingSuspendedInformational": "L'invio di {link} è sospeso: una campagna informativa non ha il link di disiscrizione e non può usare un account email personale.",
+        "notAccountOwner": "Solo il proprietario di questo account email personale può inviare o modificare questa email massiva.",
+        "sendStarted": "L'invio inizia entro circa un minuto.",
+        "scheduleCancelled": "Pianificazione annullata: l'email massiva torna in bozza.",
+        "sendingPaused": "Invio in pausa. Inviala di nuovo per riprendere con i destinatari rimanenti."
+    }
+}

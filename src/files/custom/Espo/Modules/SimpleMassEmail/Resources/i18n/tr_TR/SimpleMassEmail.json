@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "Son 24 saatte {limit} hakkın {usedInWindow} tanesi kullanıldı",
+        "progressNext": "Sonraki gönderim: {date}",
+        "progressDays": "Yaklaşık {daysLeft} gün kaldı",
+        "Send now": "Şimdi gönder",
+        "Cancel schedule": "Planlamayı iptal et",
+        "Pause": "Duraklat",
+        "campaignRequiredHint": "Rolünüz, düzenleyebileceğiniz bir kampanya gerektiriyor.",
+        "Later": "Daha sonra"
+    },
+    "messages": {
+        "confirmSend": "Eposta şimdi tüm alıcılara gönderilecek. Devam edilsin mi?",
+        "templateLoadError": "Eposta içeriği yüklenemedi.",
+        "templateSaveError": "Eposta içeriği kaydedilemedi.",
+        "testEmailError": "Test epostası gönderilemedi.",
+        "confirmSendPersonal": "Eposta, tüm alıcılara ulaşana kadar 24 saatte en fazla {limit} adet olmak üzere kişisel hesabınızdan gönderilecek. Devam edilsin mi?",
+        "accountNotUsable": "Bu kişisel eposta hesabı gönderim yapamıyor: etkin olduğunu ve SMTP ayarlarının yapıldığını kontrol edin.",
+        "dailyLimitReached": "Bu hesabın 24 saatlik sınırına ulaşıldı.",
+        "sendingSuspendedAccount": "{link} gönderimi durduruldu: kişisel eposta hesabı artık kullanılamıyor. Hesabı düzeltin, ardından devam etmek için toplu epostayı yeniden gönderin.",
+        "sendingSuspendedSmtp": "{link} gönderimi durduruldu: SMTP sunucusu epostaları reddetmeye devam ediyor. Hesabı kontrol edin, ardından devam etmek için toplu epostayı yeniden gönderin.",
+        "sendingSuspendedInformational": "{link} gönderimi durduruldu: bilgilendirme kampanyalarında abonelikten çıkma bağlantısı yoktur, bu yüzden kişisel eposta hesabı kullanılamaz.",
+        "notAccountOwner": "Bu toplu epostayı yalnızca bu kişisel eposta hesabının sahibi gönderebilir veya değiştirebilir.",
+        "sendStarted": "Gönderim yaklaşık bir dakika içinde başlar.",
+        "scheduleCancelled": "Planlama iptal edildi: toplu eposta yeniden taslak oldu.",
+        "sendingPaused": "Gönderim duraklatıldı. Kalan alıcılarla devam etmek için yeniden gönderin."
+    }
+}

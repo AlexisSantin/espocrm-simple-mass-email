@@ -6,7 +6,7 @@
 }
 
 .simple-mass-email-main {
-    flex: 2 1 420px;
+    flex: 2 1 460px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -14,8 +14,8 @@
 }
 
 .simple-mass-email-side {
-    flex: 1 1 240px;
-    min-width: 240px;
+    flex: 1 1 320px;
+    min-width: 280px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -56,4 +56,48 @@
 
 .simple-mass-email-hint {
     margin: 4px 0 0;
+}
+
+.simple-mass-email-pair.simple-mass-email-pair-wide {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.simple-mass-email-sending {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+.simple-mass-email-block .simple-mass-email-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    min-height: 34px;
+}
+
+.simple-mass-email-block label.simple-mass-email-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.simple-mass-email-block .simple-mass-email-choice .form-radio {
+    float: none;
+    flex: none;
+    margin: 0;
+}
+
+.simple-mass-email-block .simple-mass-email-send-at {
+    margin-top: 8px;
+}
+
+.simple-mass-email-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
 }

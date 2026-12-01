@@ -25,14 +25,13 @@ import {
     getSendingState,
     getSendNowMessage,
     getSentMessage,
-    askSendingDate,
 } from 'simple-mass-email:views/mass-email/helpers/sending';
 
 // The sending actions available in each state.
 const STATE_ACTIONS = {
-    draft: ['sendNow', 'schedule'],
-    failed: ['resume'],
-    scheduled: ['sendNow', 'schedule', 'cancelSchedule'],
+    draft: ['sendNow'],
+    failed: ['sendNow'],
+    scheduled: ['sendNow', 'cancelSchedule'],
     running: ['pause'],
     done: [],
 };
@@ -51,23 +50,15 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
             return;
         }
 
+        // EspoCRM's own labels where it has one: they are translated in all its languages.
         const buttons = [
-            {name: 'sendNow', label: 'Send now', style: 'primary'},
-            {name: 'resume', label: 'Resume sending', style: 'primary'},
-            {name: 'schedule', label: 'Schedule…'},
-            {name: 'cancelSchedule', label: 'Cancel schedule'},
-            {name: 'pause', label: 'Pause'},
+            {name: 'sendNow', text: this.translate('Send now', 'labels', 'SimpleMassEmail'), style: 'primary'},
+            {name: 'cancelSchedule', text: this.translate('Cancel schedule', 'labels', 'SimpleMassEmail')},
+            {name: 'pause', text: this.translate('Pause', 'labels', 'SimpleMassEmail')},
         ];
 
         // Added hidden, then shown according to the state, before the native buttons.
-        buttons.reverse().forEach(item => {
-            this.addButton({
-                name: item.name,
-                text: this.translate(item.label, 'labels', 'SimpleMassEmail'),
-                style: item.style,
-                hidden: true,
-            }, true);
-        });
+        buttons.reverse().forEach(item => this.addButton({...item, hidden: true}, true));
 
         this.updateSendingButtons();
 
@@ -77,7 +68,7 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
     updateSendingButtons() {
         const visible = STATE_ACTIONS[getSendingState(this, this.model)] || [];
 
-        ['sendNow', 'resume', 'schedule', 'cancelSchedule', 'pause'].forEach(name => {
+        ['sendNow', 'cancelSchedule', 'pause'].forEach(name => {
             visible.includes(name) ? this.showActionItem(name) : this.hideActionItem(name);
         });
     }
@@ -92,18 +83,6 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
             cancelText: this.translate('Cancel', 'labels'),
             confirmStyle: 'primary',
         }).then(() => this.saveSending({status: 'Pending', startAt: null}, getSentMessage(this, null)));
-    }
-
-    actionResume() {
-        this.actionSendNow();
-    }
-
-    async actionSchedule() {
-        const startAt = await askSendingDate(this, this.model.get('startAt'));
-
-        if (startAt) {
-            await this.saveSending({status: 'Pending', startAt: startAt}, getSentMessage(this, startAt));
-        }
     }
 
     actionCancelSchedule() {
@@ -135,7 +114,7 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
 
         if (this.model.get('emailAccountId')) {
             layout.push({
-                customLabel: this.translate('Personal sending', 'labels', 'SimpleMassEmail'),
+                customLabel: this.translate('EmailAccount', 'scopeNames'),
                 rows: [
                     [
                         {name: 'dailyLimit'},
@@ -149,7 +128,7 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
 
         if (this.model.get('sendingProgress')) {
             layout.push({
-                customLabel: this.translate('Sending', 'labels', 'SimpleMassEmail'),
+                customLabel: this.getLanguage().translateOption('Sending', 'status', 'Email'),
                 rows: [
                     [
                         {name: 'sendingProgress'},

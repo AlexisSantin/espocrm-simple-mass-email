@@ -92,26 +92,20 @@ export function getSentMessage(view, startAt) {
         return view.translate('sendStarted', 'messages', 'SimpleMassEmail');
     }
 
-    return view.translate('sendScheduled', 'messages', 'SimpleMassEmail')
-        .replace('{date}', view.getDateTime().toDisplay(startAt));
+    return view.translate('Scheduled') + ' · ' + view.getDateTime().toDisplay(startAt);
 }
 
 /**
- * Asks for a sending date. Resolves with a system date-time (UTC), or null if cancelled.
+ * Tomorrow at 9:00 in the user's time zone, as a system date-time (UTC).
  *
  * @param {import('view').default} view
- * @param {?string} current The date already planned.
- * @return {Promise<?string>}
  */
-export async function askSendingDate(view, current) {
-    const modal = await view.createView('scheduleModal', 'simple-mass-email:views/mass-email/modals/schedule', {
-        startAt: isFuture(view, current) ? current : null,
-    });
-
-    return new Promise(resolve => {
-        view.listenToOnce(modal, 'schedule', startAt => resolve(startAt));
-        view.listenToOnce(modal, 'close', () => resolve(null));
-
-        modal.render();
-    });
+export function getDefaultSendAt(view) {
+    return view.getDateTime().getNowMoment()
+        .add(1, 'day')
+        .hours(9)
+        .minutes(0)
+        .seconds(0)
+        .utc()
+        .format('YYYY-MM-DD HH:mm:ss');
 }

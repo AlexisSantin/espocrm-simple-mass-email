@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "dailyLimit": "Limite de envio a cada 24 horas",
+        "sendingProgress": "Progresso"
+    },
+    "options": {
+        "status": {
+            "Throttled": "Envio em lotes",
+            "Sending": "Enviando"
+        }
+    },
+    "tooltips": {
+        "dailyLimit": "Número máximo de e-mails que esta conta pessoal envia em qualquer período de 24 horas, incluindo todos os e-mails em massa e testes. Mantenha uma margem abaixo do limite do seu provedor para os seus e-mails habituais."
+    }
+}

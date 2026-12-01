@@ -35,6 +35,11 @@ class SimpleMassEmailStatusFieldView extends EnumFieldView {
     setup() {
         super.setup();
 
+        // Both statuses of the extension read as EspoCRM's "Sending" of emails, translated in all its languages.
+        const sending = this.getLanguage().translateOption('Sending', 'status', 'Email');
+
+        this.translatedOptions = {...(this.translatedOptions || {}), Sending: sending, Throttled: sending};
+
         this.listenTo(this.model, 'change:startAt', () => {
             if (this.isRendered() && this.isReadMode()) {
                 this.reRender();
@@ -52,7 +57,7 @@ class SimpleMassEmailStatusFieldView extends EnumFieldView {
             SENT_STATUSES.includes(this.model.get(this.name)) &&
             isFuture(this, startAt)
         ) {
-            data.valueTranslated = this.translate('Scheduled', 'labels', 'SimpleMassEmail') + ' · ' +
+            data.valueTranslated = this.translate('Scheduled') + ' · ' +
                 this.getDateTime().toDisplay(startAt);
             data.style = 'primary';
         }

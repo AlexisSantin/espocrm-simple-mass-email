@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "{usedInWindow} de {limit} usados nas últimas 24 horas",
+        "progressNext": "Próximo envio possível: {date}",
+        "progressDays": "Faltam cerca de {daysLeft} dia(s)",
+        "Send now": "Enviar agora",
+        "Cancel schedule": "Cancelar agendamento",
+        "Pause": "Pausar",
+        "campaignRequiredHint": "A sua função exige uma campanha que possa editar.",
+        "Later": "Mais tarde"
+    },
+    "messages": {
+        "confirmSend": "O email será enviado agora para todos os destinatários. Continuar?",
+        "templateLoadError": "Não foi possível carregar o conteúdo do email.",
+        "templateSaveError": "Não foi possível guardar o conteúdo do email.",
+        "testEmailError": "Não foi possível enviar o email de teste.",
+        "confirmSendPersonal": "O email sairá da sua conta pessoal, no máximo {limit} a cada 24 horas, até chegar a todos os destinatários. Continuar?",
+        "accountNotUsable": "Esta conta de email pessoal não pode enviar: verifique se está ativa e se o SMTP está configurado.",
+        "dailyLimitReached": "Foi atingido o limite desta conta em 24 horas.",
+        "sendingSuspendedAccount": "O envio de {link} está suspenso: a conta de email pessoal já não pode ser usada. Corrija a conta e volte a enviar o email em massa para retomar.",
+        "sendingSuspendedSmtp": "O envio de {link} está suspenso: o servidor SMTP continua a recusar os emails. Verifique a conta e volte a enviar o email em massa para retomar.",
+        "sendingSuspendedInformational": "O envio de {link} está suspenso: uma campanha informativa não tem ligação para cancelar a subscrição e não pode usar uma conta de email pessoal.",
+        "notAccountOwner": "Só o proprietário desta conta de email pessoal pode enviar ou alterar este email em massa.",
+        "sendStarted": "O envio começa dentro de cerca de um minuto.",
+        "scheduleCancelled": "Agendamento cancelado: o email em massa voltou a rascunho.",
+        "sendingPaused": "Envio em pausa. Volte a enviá-lo para retomar com os destinatários restantes."
+    }
+}

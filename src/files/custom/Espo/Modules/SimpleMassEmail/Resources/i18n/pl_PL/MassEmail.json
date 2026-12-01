@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "dailyLimit": "Limit wysyłki na 24 godziny",
+        "sendingProgress": "Postęp"
+    },
+    "options": {
+        "status": {
+            "Throttled": "Wysyłanie partiami",
+            "Sending": "Wysyłanie"
+        }
+    },
+    "tooltips": {
+        "dailyLimit": "Maksymalna liczba wiadomości, które to osobiste konto wysyła w dowolnym okresie 24 godzin, łącznie ze wszystkimi wiadomościami masowymi i testami. Zostaw zapas poniżej limitu swojego dostawcy poczty na zwykłe wiadomości."
+    }
+}

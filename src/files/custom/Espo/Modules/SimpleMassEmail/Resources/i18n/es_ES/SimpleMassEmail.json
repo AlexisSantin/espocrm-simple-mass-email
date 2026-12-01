@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "{usedInWindow} de {limit} usados en las últimas 24 horas",
+        "progressNext": "Próximo envío posible: {date}",
+        "progressDays": "Quedan unos {daysLeft} día(s)",
+        "Send now": "Enviar ahora",
+        "Cancel schedule": "Cancelar la programación",
+        "Pause": "Pausar",
+        "campaignRequiredHint": "Su rol requiere una campaña que pueda editar.",
+        "Later": "Más tarde"
+    },
+    "messages": {
+        "confirmSend": "El correo se enviará ahora a todos los destinatarios. ¿Continuar?",
+        "templateLoadError": "No se pudo cargar el contenido del correo.",
+        "templateSaveError": "No se pudo guardar el contenido del correo.",
+        "testEmailError": "No se pudo enviar el correo de prueba.",
+        "confirmSendPersonal": "El correo saldrá de su cuenta personal, como máximo {limit} cada 24 horas, hasta llegar a todos los destinatarios. ¿Continuar?",
+        "accountNotUsable": "Esta cuenta de correo personal no puede enviar: compruebe que está activa y que su SMTP está configurado.",
+        "dailyLimitReached": "Se ha alcanzado el límite de esta cuenta en 24 horas.",
+        "sendingSuspendedAccount": "El envío de {link} está suspendido: la cuenta de correo personal ya no se puede usar. Corrija la cuenta y vuelva a enviar el correo masivo para reanudarlo.",
+        "sendingSuspendedSmtp": "El envío de {link} está suspendido: el servidor SMTP rechaza los correos una y otra vez. Revise la cuenta y vuelva a enviar el correo masivo para reanudarlo.",
+        "sendingSuspendedInformational": "El envío de {link} está suspendido: una campaña informativa no tiene enlace para darse de baja y no puede usar una cuenta de correo personal.",
+        "notAccountOwner": "Solo el propietario de esta cuenta de correo personal puede enviar o modificar este correo masivo.",
+        "sendStarted": "El envío empieza en un minuto aproximadamente.",
+        "scheduleCancelled": "Programación cancelada: el correo masivo vuelve a ser un borrador.",
+        "sendingPaused": "Envío en pausa. Vuelva a enviarlo para continuar con los destinatarios restantes."
+    }
+}

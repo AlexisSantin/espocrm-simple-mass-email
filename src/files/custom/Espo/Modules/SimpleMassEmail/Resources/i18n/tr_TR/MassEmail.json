@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "dailyLimit": "24 saatlik gönderim sınırı",
+        "sendingProgress": "İlerleme"
+    },
+    "options": {
+        "status": {
+            "Throttled": "Parça parça gönderiliyor",
+            "Sending": "Gönderiliyor"
+        }
+    },
+    "tooltips": {
+        "dailyLimit": "Bu kişisel hesabın herhangi bir 24 saatlik dönemde gönderdiği en fazla eposta sayısı; tüm toplu epostalar ve testler dahil. Olağan epostalarınız için eposta sağlayıcınızın sınırının altında biraz pay bırakın."
+    }
+}

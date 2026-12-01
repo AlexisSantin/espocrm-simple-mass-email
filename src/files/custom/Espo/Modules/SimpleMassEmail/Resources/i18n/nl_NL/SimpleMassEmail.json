@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "{usedInWindow} van {limit} gebruikt in de afgelopen 24 uur",
+        "progressNext": "Volgende verzending mogelijk: {date}",
+        "progressDays": "Nog ongeveer {daysLeft} dag(en)",
+        "Send now": "Nu verzenden",
+        "Cancel schedule": "Planning annuleren",
+        "Pause": "Pauzeren",
+        "campaignRequiredHint": "Uw rol vereist een campagne die u kunt bewerken.",
+        "Later": "Later"
+    },
+    "messages": {
+        "confirmSend": "De e-mail wordt nu naar alle ontvangers verzonden. Doorgaan?",
+        "templateLoadError": "De inhoud van de e-mail kon niet worden geladen.",
+        "templateSaveError": "De inhoud van de e-mail kon niet worden opgeslagen.",
+        "testEmailError": "De test-e-mail kon niet worden verzonden.",
+        "confirmSendPersonal": "De e-mail wordt verzonden vanuit uw persoonlijke account, maximaal {limit} per 24 uur, tot alle ontvangers zijn bereikt. Doorgaan?",
+        "accountNotUsable": "Dit persoonlijke e-mailaccount kan niet verzenden: controleer of het actief is en of de SMTP is ingesteld.",
+        "dailyLimitReached": "De limiet van dit account voor 24 uur is bereikt.",
+        "sendingSuspendedAccount": "Het verzenden van {link} is onderbroken: het persoonlijke e-mailaccount kan niet meer worden gebruikt. Herstel het account en verzend de verzamel-e-mail opnieuw om verder te gaan.",
+        "sendingSuspendedSmtp": "Het verzenden van {link} is onderbroken: de SMTP-server blijft de e-mails weigeren. Controleer het account en verzend de verzamel-e-mail opnieuw om verder te gaan.",
+        "sendingSuspendedInformational": "Het verzenden van {link} is onderbroken: een informatieve campagne heeft geen afmeldlink en kan geen persoonlijk e-mailaccount gebruiken.",
+        "notAccountOwner": "Alleen de eigenaar van dit persoonlijke e-mailaccount kan deze verzamel-e-mail verzenden of wijzigen.",
+        "sendStarted": "Het verzenden begint binnen ongeveer een minuut.",
+        "scheduleCancelled": "Planning geannuleerd: de verzamel-e-mail is weer een concept.",
+        "sendingPaused": "Verzenden gepauzeerd. Verzend opnieuw om verder te gaan met de resterende ontvangers."
+    }
+}

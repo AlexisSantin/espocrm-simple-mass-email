@@ -69,7 +69,7 @@ class SimpleMassEmailSmtpAccountFieldView extends SmtpAccountFieldView {
         const key = PREFIX + id;
 
         this.params.options.push(key);
-        this.translatedOptions[key] = `${label} (${this.translate('personal', 'labels', 'SimpleMassEmail')})`;
+        this.translatedOptions[key] = `${label} (${this.translate('EmailAccount', 'scopeNames')})`;
     }
 
     /**

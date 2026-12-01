@@ -26,15 +26,19 @@
  */
 
 import MassEmailEditView from 'crm:views/mass-email/record/edit';
+import Ajax from 'ajax';
+import Model from 'model';
 import Ui from 'ui';
 import {
     getSendingState,
     getSendNowMessage,
     getSentMessage,
-    askSendingDate,
+    getDefaultSendAt,
+    isFuture,
 } from 'simple-mass-email:views/mass-email/helpers/sending';
 
 const DEFAULT_DAILY_LIMIT = 45;
+const BODY_MIN_HEIGHT = 300;
 
 class SimpleMassEmailEditView extends MassEmailEditView {
 
@@ -52,46 +56,6 @@ class SimpleMassEmailEditView extends MassEmailEditView {
                 <div class="simple-mass-email-main">
                     <div class="simple-mass-email-block">
                         <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'name' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="name"></div>
-                        </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'status' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="status"></div>
-                        </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'smtpAccount' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="smtpAccount"></div>
-                        </div>
-                        <div class="simple-mass-email-row hidden" data-role="daily-limit">
-                            <label class="control-label">{{translate 'dailyLimit' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="dailyLimit"></div>
-                            <p class="text-muted small simple-mass-email-hint">
-                                {{translate 'dailyLimitHint' category='labels' scope='SimpleMassEmail'}}
-                            </p>
-                        </div>
-                        <div class="simple-mass-email-pair">
-                            <div class="simple-mass-email-row">
-                                <label class="control-label">{{translate 'fromAddress' category='fields' scope='MassEmail'}}</label>
-                                <div class="field" data-name="fromAddress"></div>
-                            </div>
-                            <div class="simple-mass-email-row">
-                                <label class="control-label">{{translate 'fromName' category='fields' scope='MassEmail'}}</label>
-                                <div class="field" data-name="fromName"></div>
-                            </div>
-                            <div class="simple-mass-email-row">
-                                <label class="control-label">{{translate 'replyToAddress' category='fields' scope='MassEmail'}}</label>
-                                <div class="field" data-name="replyToAddress"></div>
-                            </div>
-                            <div class="simple-mass-email-row">
-                                <label class="control-label">{{translate 'replyToName' category='fields' scope='MassEmail'}}</label>
-                                <div class="field" data-name="replyToName"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="simple-mass-email-block">
-                        <div class="simple-mass-email-row">
                             <label class="control-label">{{translate 'emailTemplate' category='fields' scope='MassEmail'}}</label>
                             <div class="field" data-name="emailTemplate"></div>
                         </div>
@@ -100,15 +64,32 @@ class SimpleMassEmailEditView extends MassEmailEditView {
                             <div class="field" data-name="subject"></div>
                         </div>
                         <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'insertField' category='fields' scope='EmailTemplate'}}</label>
+                            <div class="field" data-name="insertField"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
                             <label class="control-label">{{translate 'body' category='fields' scope='EmailTemplate'}}</label>
                             <div class="field" data-name="body"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'attachments' category='fields' scope='EmailTemplate'}}</label>
+                            <div class="field" data-name="attachments"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="simple-mass-email-side">
                     <div class="simple-mass-email-block">
-                        <h4 class="simple-mass-email-block-title">{{translate 'Parameters' category='labels' scope='SimpleMassEmail'}}</h4>
+                        <div class="simple-mass-email-pair simple-mass-email-pair-wide">
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'name' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="name"></div>
+                            </div>
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'status' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="status"></div>
+                            </div>
+                        </div>
                         <div class="simple-mass-email-row">
                             <label class="control-label">{{translate 'campaign' category='fields' scope='MassEmail'}}</label>
                             <div class="field" data-name="campaign"></div>
@@ -118,40 +99,79 @@ class SimpleMassEmailEditView extends MassEmailEditView {
                             </p>
                             {{/if}}
                         </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'targetLists' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="targetLists"></div>
+                        <div class="simple-mass-email-pair">
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'targetLists' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="targetLists"></div>
+                            </div>
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'excludingTargetLists' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="excludingTargetLists"></div>
+                            </div>
                         </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'excludingTargetLists' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="excludingTargetLists"></div>
+                        <div class="simple-mass-email-pair">
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'storeSentEmails' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="storeSentEmails"></div>
+                            </div>
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'optOutEntirely' category='fields' scope='MassEmail'}}</label>
+                                <div class="field" data-name="optOutEntirely"></div>
+                            </div>
                         </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'storeSentEmails' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="storeSentEmails"></div>
-                        </div>
-                        <div class="simple-mass-email-row">
-                            <label class="control-label">{{translate 'optOutEntirely' category='fields' scope='MassEmail'}}</label>
-                            <div class="field" data-name="optOutEntirely"></div>
+                        <div class="simple-mass-email-sending">
+                            {{#if canSend}}
+                            <div class="simple-mass-email-row">
+                                <label class="control-label">{{translate 'startAt' category='fields' scope='MassEmail'}}</label>
+                                <div class="simple-mass-email-when" role="radiogroup">
+                                    <label class="simple-mass-email-choice">
+                                        <input type="radio" class="form-radio" name="sendWhen" value="now">
+                                        <span>{{translate 'Now'}}</span>
+                                    </label>
+                                    <label class="simple-mass-email-choice">
+                                        <input type="radio" class="form-radio" name="sendWhen" value="later">
+                                        <span>{{translate 'Later' category='labels' scope='SimpleMassEmail'}}</span>
+                                    </label>
+                                </div>
+                                <div class="field simple-mass-email-send-at" data-name="sendAt"></div>
+                            </div>
+                            {{/if}}
+                            <div class="simple-mass-email-actions">
+                                {{#if canSend}}
+                                <button class="btn btn-primary" type="button" data-action="send"></button>
+                                {{/if}}
+                                <button class="btn btn-default" type="button" data-action="sendTest">
+                                    {{translate 'Send Test' category='labels' scope='MassEmail'}}
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <div class="simple-mass-email-block">
-                        <h4 class="simple-mass-email-block-title">{{translate 'Test email' category='labels' scope='SimpleMassEmail'}}</h4>
-                        <p class="text-muted">{{translate 'testHint' category='labels' scope='SimpleMassEmail'}}</p>
-                        <button class="btn btn-default btn-block" data-action="sendTest">
-                            {{translate 'Send test email' category='labels' scope='SimpleMassEmail'}}
-                        </button>
-                    </div>
-
-                    <div class="simple-mass-email-block">
-                        <h4 class="simple-mass-email-block-title">{{translate 'Placeholders' category='labels' scope='SimpleMassEmail'}}</h4>
-                        <ul class="list-unstyled small">
-                            <li><code>\\{{Contact.name}}</code></li>
-                            <li><code>\\{{Account.name}}</code></li>
-                            <li><code>\\{{today}}</code></li>
-                            <li><code>{optOutLink}</code></li>
-                        </ul>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'smtpAccount' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="smtpAccount"></div>
+                        </div>
+                        <div class="simple-mass-email-row hidden" data-role="daily-limit">
+                            <label class="control-label">{{translate 'dailyLimit' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="dailyLimit"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'fromAddress' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="fromAddress"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'fromName' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="fromName"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'replyToAddress' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="replyToAddress"></div>
+                        </div>
+                        <div class="simple-mass-email-row">
+                            <label class="control-label">{{translate 'replyToName' category='fields' scope='MassEmail'}}</label>
+                            <div class="field" data-name="replyToName"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -172,20 +192,11 @@ class SimpleMassEmailEditView extends MassEmailEditView {
     setup() {
         this.detailLayout = [];
 
-        // Sending is chosen with a button, not by editing the status and the start date.
         this.buttonList = [
-            {
-                name: 'sendNow',
-                text: this.translate('Send now', 'labels', 'SimpleMassEmail'),
-                style: 'primary',
-            },
-            {
-                name: 'schedule',
-                text: this.translate('Schedule…', 'labels', 'SimpleMassEmail'),
-            },
             {
                 name: 'save',
                 label: 'Save',
+                style: 'primary',
             },
             {
                 name: 'cancel',
@@ -193,10 +204,8 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             },
         ];
 
-        if (!['new', 'draft', 'failed', 'scheduled'].includes(getSendingState(this, this.model))) {
-            // Being sent or finished: nothing more to send from here.
-            this.buttonList = this.buttonList.filter(item => !['sendNow', 'schedule'].includes(item.name));
-        }
+        // Sending is chosen on the page, now or at a date, not by editing the status and the start date.
+        this.canSend = ['new', 'draft', 'failed', 'scheduled'].includes(getSendingState(this, this.model));
 
         super.setup();
 
@@ -212,6 +221,11 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         }
 
         this.addActionHandler('sendTest', () => this.actionSendTest());
+        this.addActionHandler('send', () => this.actionSend());
+        this.addHandler('change', 'input[name="sendWhen"]', (e, element) => this.setSendWhen(element.value));
+
+        this.setupSending();
+        this.setupInsertField();
 
         this.createField('name', null, {required: true});
 
@@ -255,6 +269,7 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         this.createEmailTemplateField();
 
         this.ownFieldNameList = ['name', 'status', 'campaign', 'emailTemplate', ...this.fieldNameList];
+        this.extraViewList = ['sendAtField', 'insertField'];
 
         this.wait(this.loadTemplate());
     }
@@ -289,7 +304,7 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             }
         });
 
-        ['templateSubject', 'templateBody'].forEach(key => {
+        ['templateSubject', 'templateBody', 'templateAttachments', ...this.extraViewList].forEach(key => {
             const view = this.getView(key);
 
             if (view) {
@@ -298,6 +313,162 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         });
 
         this.updateDailyLimitRow();
+        this.updateSendWhen();
+    }
+
+    /**
+     * When to send: now, or at a date chosen on the page.
+     */
+    setupSending() {
+        if (!this.canSend) {
+            return;
+        }
+
+        const startAt = this.model.get('startAt');
+        const isScheduled = getSendingState(this, this.model) === 'scheduled' && isFuture(this, startAt);
+
+        this.sendingModel = new Model({
+            now: this.getDateTime().getNow(),
+            sendAt: isScheduled ? startAt : getDefaultSendAt(this),
+        });
+
+        this.sendWhen = isScheduled ? 'later' : 'now';
+
+        this.createView('sendAtField', 'views/fields/datetime', {
+            model: this.sendingModel,
+            mode: 'edit',
+            selector: '.field[data-name="sendAt"]',
+            defs: {
+                name: 'sendAt',
+                params: {
+                    after: 'now',
+                },
+            },
+            labelText: this.translate('startAt', 'fields', 'MassEmail'),
+            otherFieldLabelText: this.translate('Now'),
+            notToRender: true,
+        });
+
+        // Choosing a date means sending later.
+        this.listenTo(this.sendingModel, 'change:sendAt', (model, value, options) => {
+            if (options.ui) {
+                this.setSendWhen('later');
+            }
+        });
+
+    }
+
+    /**
+     * EspoCRM's own tool to insert placeholders, as in email templates.
+     */
+    setupInsertField() {
+        // Picking a field moves the cursor out of the body: its position is kept while typing or clicking.
+        const saveRange = () => {
+            const editable = this.getBodyEditable();
+            const selection = window.getSelection();
+
+            if (editable && selection?.rangeCount && editable.contains(selection.anchorNode)) {
+                this.savedRange = selection.getRangeAt(0).cloneRange();
+            }
+        };
+
+        this.addHandler('keyup', '.field[data-name="body"] .note-editable', saveRange);
+        this.addHandler('mouseup', '.field[data-name="body"] .note-editable', saveRange);
+
+        this.wait(
+            this.getModelFactory().create('EmailTemplate').then(model => {
+                this.insertFieldModel = model;
+
+                this.listenTo(model, 'insert-field', data => this.insertPlaceholder(data));
+
+                return this.createView('insertField', 'views/email-template/fields/insert-field', {
+                    model: model,
+                    mode: 'edit',
+                    selector: '.field[data-name="insertField"]',
+                    defs: {name: 'insertField'},
+                    notToRender: true,
+                });
+            })
+        );
+    }
+
+    /**
+     * @param {{entityType: string, field: string}} data
+     */
+    insertPlaceholder(data) {
+        const bodyView = this.getView('templateBody');
+
+        if (!bodyView) {
+            return;
+        }
+
+        const tag = `{${data.entityType}.${data.field}}`;
+        const editable = this.getBodyEditable();
+        const range = this.savedRange;
+
+        // Where the cursor was when leaving the body to pick the field, if that place still exists.
+        if (editable && range && range.startContainer.isConnected && editable.contains(range.startContainer)) {
+            const node = document.createTextNode(tag);
+
+            range.deleteContents();
+            range.insertNode(node);
+            range.setStartAfter(node);
+            range.collapse(true);
+
+            // The model follows the editor, as when typing.
+            bodyView.trigger('change');
+
+            return;
+        }
+
+        // Otherwise at the end of the body.
+        const body = bodyView.fetch().body || '';
+
+        this.templateModel.set('body', `${body}<p>${tag}</p>`);
+    }
+
+    /**
+     * @return {?HTMLElement}
+     */
+    getBodyEditable() {
+        return this.getView('templateBody')?.element?.querySelector('.note-editable') || null;
+    }
+
+    /**
+     * @param {'now'|'later'} value
+     */
+    setSendWhen(value) {
+        this.sendWhen = value;
+
+        this.updateSendWhen();
+    }
+
+    updateSendWhen() {
+        if (!this.canSend || !this.element) {
+            return;
+        }
+
+        const isLater = this.sendWhen === 'later';
+
+        this.element.querySelectorAll('input[name="sendWhen"]').forEach(input => {
+            input.checked = input.value === this.sendWhen;
+        });
+
+        this.element.querySelector('.simple-mass-email-send-at')?.classList.toggle('hidden', !isLater);
+
+        const button = this.element.querySelector('button[data-action="send"]');
+
+        if (button) {
+            button.textContent = isLater ?
+                this.translate('Schedule Send', 'labels', 'Email') :
+                this.translate('Send now', 'labels', 'SimpleMassEmail');
+        }
+
+        const view = this.getView('sendAtField');
+
+        if (view) {
+            view.params.required = isLater;
+        }
     }
 
     isPersonal() {
@@ -350,6 +521,7 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         const data = super.data();
 
         data.campaignRequired = this.isCampaignRequired();
+        data.canSend = this.canSend;
 
         return data;
     }
@@ -391,6 +563,10 @@ class SimpleMassEmailEditView extends MassEmailEditView {
     async useTemplate(template) {
         const attributes = this.extractTemplateAttributes(template);
 
+        // The attachments of a shared template belong to it: a private copy gets copies of them.
+        this.inheritedAttachmentIds = template.id === this.ownTemplateId ?
+            [] : [...(attributes.attachmentsIds || [])];
+
         await this.setTemplateModel(attributes, {
             ownId: template.id === this.ownTemplateId ? template.id : null,
             snapshot: attributes,
@@ -419,6 +595,7 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         return {
             ...this.getView('templateSubject').fetch(),
             ...this.getView('templateBody').fetch(),
+            ...(this.getView('templateAttachments')?.fetch() || {}),
         };
     }
 
@@ -462,6 +639,9 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             subject: model.get('subject'),
             body: model.get('body'),
             bodyPlain: model.get('bodyPlain'),
+            attachmentsIds: [...(model.get('attachmentsIds') || [])],
+            attachmentsNames: {...(model.get('attachmentsNames') || {})},
+            attachmentsTypes: {...(model.get('attachmentsTypes') || {})},
             isHtml: true,
             oneOff: true,
         };
@@ -469,7 +649,10 @@ class SimpleMassEmailEditView extends MassEmailEditView {
 
     createTemplateViews() {
         this.createTemplateView('templateSubject', 'subject', {required: true});
-        this.createTemplateView('templateBody', 'body', {});
+        // Room to write from the start; it still grows with the text.
+        this.createTemplateView('templateBody', 'body', {minHeight: BODY_MIN_HEIGHT});
+        // The paperclip of the body uploads into this field, as in EspoCRM's email template form.
+        this.createTemplateView('templateAttachments', 'attachments', {});
     }
 
     createTemplateView(key, name, params) {
@@ -535,12 +718,16 @@ class SimpleMassEmailEditView extends MassEmailEditView {
 
         const subjectData = subjectView.fetch();
         const bodyData = bodyView.fetch();
+        const attachmentData = this.getView('templateAttachments')?.fetch() || {};
 
         const templateAttributes = {
             name: this.model.get('name'),
             subject: subjectData.subject,
             body: bodyData.body,
             bodyPlain: bodyData.bodyPlain,
+            attachmentsIds: attachmentData.attachmentsIds || [],
+            attachmentsNames: attachmentData.attachmentsNames || {},
+            attachmentsTypes: attachmentData.attachmentsTypes || {},
             isHtml: true,
             oneOff: true,
         };
@@ -563,6 +750,17 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         let templateSaved = false;
 
         if (this.isTemplateChanged(templateAttributes)) {
+            if (this.templateModel.isNew()) {
+                try {
+                    await this.copyInheritedAttachments(templateAttributes);
+                }
+                catch (e) {
+                    Ui.error(this.translate('templateSaveError', 'messages', 'SimpleMassEmail'));
+
+                    throw 'error';
+                }
+            }
+
             this.templateModel.set(templateAttributes);
 
             try {
@@ -603,11 +801,57 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         // A shared template is only compared on its content, so that it is never copied by mistake.
         // bodyPlain is derived from body and is not compared.
         const keys = this.templateModel.id ? ['name', 'subject', 'body'] : ['subject', 'body'];
+        const sortedIds = ids => JSON.stringify([...(ids || [])].sort());
 
-        return keys.some(key => attributes[key] !== snapshot[key]);
+        return keys.some(key => attributes[key] !== snapshot[key]) ||
+            sortedIds(attributes.attachmentsIds) !== sortedIds(snapshot.attachmentsIds);
     }
 
-    actionSendNow() {
+    /**
+     * A new private template must not take the attachments of the shared template it comes from:
+     * saving it would move them away from the shared one. It gets copies of the same files.
+     *
+     * @param {Record} attributes
+     */
+    async copyInheritedAttachments(attributes) {
+        const inherited = this.inheritedAttachmentIds || [];
+
+        for (const [index, id] of attributes.attachmentsIds.entries()) {
+            if (!inherited.includes(id)) {
+                continue;
+            }
+
+            const copy = await Ajax.postRequest(`Attachment/copy/${id}`, {
+                field: 'attachments',
+                parentType: 'EmailTemplate',
+            });
+
+            attributes.attachmentsIds[index] = copy.id;
+            attributes.attachmentsNames[copy.id] = attributes.attachmentsNames[id] ?? copy.name;
+            attributes.attachmentsTypes[copy.id] = attributes.attachmentsTypes[id] ?? copy.type;
+
+            delete attributes.attachmentsNames[id];
+            delete attributes.attachmentsTypes[id];
+        }
+
+        this.inheritedAttachmentIds = [];
+    }
+
+    async actionSend() {
+        if (this.sendWhen === 'later') {
+            const view = this.getView('sendAtField');
+
+            this.sendingModel.set('now', this.getDateTime().getNow());
+
+            if (view.validate()) {
+                return;
+            }
+
+            await this.send(this.sendingModel.get('sendAt'));
+
+            return;
+        }
+
         const limit = this.isPersonal() ? this.getView('dailyLimitField').fetch().dailyLimit : null;
 
         Ui.confirm(getSendNowMessage(this, limit), {
@@ -615,14 +859,6 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             cancelText: this.translate('Cancel', 'labels'),
             confirmStyle: 'primary',
         }).then(() => this.send(null));
-    }
-
-    async actionSchedule() {
-        const startAt = await askSendingDate(this, this.model.get('startAt'));
-
-        if (startAt) {
-            await this.send(startAt);
-        }
     }
 
     /**

@@ -43,7 +43,14 @@ class SimpleMassEmailSendingProgressFieldView extends BaseFieldView {
             return [];
         }
 
-        const lines = [this.format('progressCounts', progress)];
+        // The statuses of the queue, as EspoCRM translates them.
+        const counts = [
+            ['Sent', progress.sent],
+            ['Pending', progress.pending],
+            ['Failed', progress.failed],
+        ].map(([status, count]) => this.getLanguage().translateOption(status, 'status', 'EmailQueueItem') + ': ' + count);
+
+        const lines = [counts.join(' · ')];
 
         // A personal account: its limit over 24 hours.
         if (!progress.limit) {

@@ -1,27 +1,13 @@
 {
     "labels": {
-        "Parameters": "Parameters",
-        "Test email": "Test email",
-        "Send test email": "Send test email",
-        "Placeholders": "Placeholders",
-        "Personal sending": "Sending through a personal account",
-        "personal": "personal",
-        "dailyLimitHint": "The remaining emails leave automatically over the following days.",
-        "progressCounts": "{sent} sent, {pending} waiting, {failed} not sent",
         "progressWindow": "{usedInWindow} of {limit} used over the last 24 hours",
         "progressNext": "Next sending possible: {date}",
         "progressDays": "About {daysLeft} day(s) left",
         "Send now": "Send now",
-        "Schedule…": "Schedule…",
-        "Schedule sending": "Schedule the sending",
-        "Schedule": "Schedule",
-        "Scheduled": "Scheduled",
-        "Resume sending": "Resume sending",
         "Cancel schedule": "Cancel schedule",
         "Pause": "Pause",
-        "Sending": "Sending",
-        "testHint": "Choose who receives the test: users, contacts, leads or accounts.",
-        "campaignRequiredHint": "Your role requires a campaign that you can edit."
+        "campaignRequiredHint": "Your role requires a campaign that you can edit.",
+        "Later": "Later"
     },
     "messages": {
         "confirmSend": "The email will be sent now to all the targets. Continue?",
@@ -36,9 +22,6 @@
         "sendingSuspendedInformational": "Sending of {link} is suspended: an informational campaign has no unsubscribe link and cannot use a personal email account.",
         "notAccountOwner": "Only the owner of this personal email account can send or change this mass email.",
         "sendStarted": "Sending starts within about a minute.",
-        "sendScheduled": "Sending scheduled for {date}.",
-        "scheduleHint": "The email will be sent automatically at this date.",
-        "scheduleInPast": "Choose a date in the future.",
         "scheduleCancelled": "Schedule cancelled: the mass email is back to draft.",
         "sendingPaused": "Sending paused. Send it again to resume with the remaining recipients."
     }

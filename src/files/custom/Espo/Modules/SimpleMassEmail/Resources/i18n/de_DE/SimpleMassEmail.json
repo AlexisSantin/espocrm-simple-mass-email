@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "{usedInWindow} von {limit} in den letzten 24 Stunden genutzt",
+        "progressNext": "Nächster Versand möglich: {date}",
+        "progressDays": "Noch etwa {daysLeft} Tag(e)",
+        "Send now": "Jetzt senden",
+        "Cancel schedule": "Planung abbrechen",
+        "Pause": "Pausieren",
+        "campaignRequiredHint": "Ihre Rolle erfordert eine Kampagne, die Sie bearbeiten dürfen.",
+        "Later": "Später"
+    },
+    "messages": {
+        "confirmSend": "Die E-Mail wird jetzt an alle Empfänger gesendet. Fortfahren?",
+        "templateLoadError": "Der Inhalt der E-Mail konnte nicht geladen werden.",
+        "templateSaveError": "Der Inhalt der E-Mail konnte nicht gespeichert werden.",
+        "testEmailError": "Die Test-E-Mail konnte nicht gesendet werden.",
+        "confirmSendPersonal": "Die E-Mail wird von Ihrem persönlichen Konto gesendet, höchstens {limit} pro 24 Stunden, bis alle Empfänger erreicht sind. Fortfahren?",
+        "accountNotUsable": "Dieses persönliche E-Mail-Konto kann nicht senden: Prüfen Sie, ob es aktiv ist und ob sein SMTP eingerichtet ist.",
+        "dailyLimitReached": "Das Limit dieses Kontos für 24 Stunden ist erreicht.",
+        "sendingSuspendedAccount": "Der Versand von {link} ist ausgesetzt: Das persönliche E-Mail-Konto kann nicht mehr verwendet werden. Korrigieren Sie das Konto und senden Sie die Massen-E-Mail erneut, um fortzufahren.",
+        "sendingSuspendedSmtp": "Der Versand von {link} ist ausgesetzt: Der SMTP-Server lehnt die E-Mails wiederholt ab. Prüfen Sie das Konto und senden Sie die Massen-E-Mail erneut, um fortzufahren.",
+        "sendingSuspendedInformational": "Der Versand von {link} ist ausgesetzt: Eine Informationskampagne hat keinen Abmeldelink und kann kein persönliches E-Mail-Konto verwenden.",
+        "notAccountOwner": "Nur der Inhaber dieses persönlichen E-Mail-Kontos kann diese Massen-E-Mail senden oder ändern.",
+        "sendStarted": "Der Versand beginnt in etwa einer Minute.",
+        "scheduleCancelled": "Planung abgebrochen: Die Massen-E-Mail ist wieder ein Entwurf.",
+        "sendingPaused": "Versand pausiert. Senden Sie sie erneut, um mit den restlichen Empfängern fortzufahren."
+    }
+}

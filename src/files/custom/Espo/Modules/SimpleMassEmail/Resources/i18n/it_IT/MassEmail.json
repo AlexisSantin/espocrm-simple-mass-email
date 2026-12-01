@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "dailyLimit": "Limite di invio ogni 24 ore",
+        "sendingProgress": "Avanzamento"
+    },
+    "options": {
+        "status": {
+            "Throttled": "Invio scaglionato",
+            "Sending": "Invio"
+        }
+    },
+    "tooltips": {
+        "dailyLimit": "Numero massimo di email che questo account personale invia in un qualsiasi periodo di 24 ore, comprese tutte le email massive e i test. Tieni un margine sotto il limite del tuo provider per le email abituali."
+    }
+}

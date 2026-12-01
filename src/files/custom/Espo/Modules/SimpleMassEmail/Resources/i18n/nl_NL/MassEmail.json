@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "dailyLimit": "Verzendlimiet per 24 uur",
+        "sendingProgress": "Voortgang"
+    },
+    "options": {
+        "status": {
+            "Throttled": "Verzenden in delen",
+            "Sending": "Verzenden"
+        }
+    },
+    "tooltips": {
+        "dailyLimit": "Maximaal aantal e-mails dat dit persoonlijke account verstuurt in elke periode van 24 uur, alle verzamel-e-mails en tests inbegrepen. Houd voor uw gewone e-mails wat marge onder de limiet van uw e-mailprovider."
+    }
+}

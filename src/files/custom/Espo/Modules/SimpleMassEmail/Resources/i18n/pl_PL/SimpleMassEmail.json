@@ -1,0 +1,28 @@
+{
+    "labels": {
+        "progressWindow": "Wykorzystano {usedInWindow} z {limit} w ciągu ostatnich 24 godzin",
+        "progressNext": "Następna wysyłka możliwa: {date}",
+        "progressDays": "Pozostało dni: około {daysLeft}",
+        "Send now": "Wyślij teraz",
+        "Cancel schedule": "Anuluj planowanie",
+        "Pause": "Wstrzymaj",
+        "campaignRequiredHint": "Twoja rola wymaga kampanii, którą możesz edytować.",
+        "Later": "Później"
+    },
+    "messages": {
+        "confirmSend": "Wiadomość zostanie teraz wysłana do wszystkich odbiorców. Kontynuować?",
+        "templateLoadError": "Nie udało się wczytać treści wiadomości.",
+        "templateSaveError": "Nie udało się zapisać treści wiadomości.",
+        "testEmailError": "Nie udało się wysłać wiadomości testowej.",
+        "confirmSendPersonal": "Wiadomość zostanie wysłana z Twojego osobistego konta, maksymalnie {limit} na 24 godziny, aż dotrze do wszystkich odbiorców. Kontynuować?",
+        "accountNotUsable": "To osobiste konto pocztowe nie może wysyłać: sprawdź, czy jest aktywne i czy jego SMTP jest skonfigurowany.",
+        "dailyLimitReached": "Limit tego konta na 24 godziny został osiągnięty.",
+        "sendingSuspendedAccount": "Wysyłka {link} została wstrzymana: osobistego konta pocztowego nie można już używać. Popraw konto, a następnie wyślij wiadomość masową ponownie, aby wznowić.",
+        "sendingSuspendedSmtp": "Wysyłka {link} została wstrzymana: serwer SMTP wciąż odrzuca wiadomości. Sprawdź konto, a następnie wyślij wiadomość masową ponownie, aby wznowić.",
+        "sendingSuspendedInformational": "Wysyłka {link} została wstrzymana: kampania informacyjna nie ma linku do wypisania się i nie może korzystać z osobistego konta pocztowego.",
+        "notAccountOwner": "Tylko właściciel tego osobistego konta pocztowego może wysłać lub zmienić tę wiadomość masową.",
+        "sendStarted": "Wysyłka rozpocznie się w ciągu około minuty.",
+        "scheduleCancelled": "Planowanie anulowane: wiadomość masowa wróciła do wersji roboczej.",
+        "sendingPaused": "Wysyłka wstrzymana. Wyślij ponownie, aby wznowić dla pozostałych odbiorców."
+    }
+}

@@ -6,7 +6,7 @@
 
 An EspoCRM extension to write, test and send a mass email from one screen. Send it now or schedule it, through the company's SMTP or from your own mailbox with a sending limit per 24 hours.
 
-![Mass email form: personal account, sending limit, subject and body, Send now and Schedule buttons](docs/screenshots/en/form.png)
+![Mass email form: subject and body on the left; name, target lists, when to send and the Send now and Send Test buttons on the right](docs/screenshots/en/form.png)
 
 ## What it changes
 
@@ -15,8 +15,8 @@ In EspoCRM, a mass email is prepared from a campaign: you create an email templa
 With Simple Mass Email:
 
 - **A "New Mass Email" entry** in the side menu opens the form directly.
-- **Subject and body are written in the form**, without a separate email template. You can also start from an existing template, which is never modified.
-- **Two buttons to send**: "Send now", which starts within a minute, or "Schedule…", to pick the date and time.
+- **Subject, body and attachments are written in the form**, without a separate email template, with EspoCRM's placeholder tool just above the body. You can also start from an existing template, which is never modified.
+- **Send now or later, on the page**: next to the target lists, choose "Now" or "Later" with a date and time, then click "Send now" or "Schedule Send". No window to open.
 - **Sending can leave from your own mailbox** (personal email account), with a limit per 24 hours: 200 contacts with a limit of 45 are sent over 5 days, on their own.
 - **The record follows the sending**: sent, waiting, next possible sending. You can pause, resume or cancel a schedule.
 
@@ -24,18 +24,18 @@ With Simple Mass Email:
 
 ### Send now or schedule
 
-"Send now" starts the sending within a minute. "Schedule…" opens a window asking for the date and time, tomorrow at 9:00 by default. The status and the start date are no longer edited by hand.
+"Date Start" sits at the bottom of the block with the target lists, with two choices side by side: "Now", or "Later", which shows a date and time (tomorrow at 9:00 by default). The button below follows the choice: "Send now" starts the sending within a minute, "Schedule Send" plans it; a time in the past is refused. "Send Test" is next to it. The status and the start date are no longer edited by hand, and there is no window to open.
 
-![The "Schedule the sending" window with its date and time](docs/screenshots/en/schedule-window.png)
+![Date Start set to Later, tomorrow at 9:00: the button reads Schedule Send](docs/screenshots/en/schedule.png)
 
 The record shows the state of the mass email and the available actions:
 
 | State | Status shown | Buttons |
 | --- | --- | --- |
-| Draft | Draft | Send now, Schedule… |
-| Scheduled | Scheduled · date | Send now, Schedule…, Cancel schedule |
-| Running | Sending, or Sending in batches for a personal account | Pause |
-| Suspended | Failed | Resume sending |
+| Draft | Draft | Send now (to schedule it, edit it) |
+| Scheduled | Scheduled · date | Send now, Cancel schedule |
+| Running | Sending | Pause |
+| Suspended | Failed | Send now (resumes with the remaining recipients) |
 
 ![A mass email scheduled for tomorrow at 9:00](docs/screenshots/en/scheduled.png)
 
@@ -50,15 +50,23 @@ Besides the system SMTP and the group accounts, the "SMTP Account" field lists y
 - the remaining emails leave automatically on the following days;
 - a contact who unsubscribes during the sending does not get the emails planned for the following days.
 
-![Sending in batches: 45 sent, 155 waiting, next sending possible tomorrow](docs/screenshots/en/progress.png)
+![Sending through a personal account: 45 sent, 155 pending, next sending possible tomorrow](docs/screenshots/en/progress.png)
 
-If your SMTP server keeps refusing the emails, or the account can no longer be used, the sending is suspended and you get a notification. "Resume sending" goes on with the remaining contacts.
+If your SMTP server keeps refusing the emails, or the account can no longer be used, the sending is suspended and you get a notification. "Send now" goes on with the remaining contacts.
 
 Only the owner of the account can use it or change the mass email that uses it, administrators included. Other people allowed to edit the mass email can only stop it.
 
 ### Test email
 
-"Send test email" opens EspoCRM's test window: you choose the recipients among users, contacts, leads and accounts. With a personal account, the test leaves from that account and counts towards its limit.
+"Send Test", next to the sending button, opens EspoCRM's test window: you choose the recipients among users, contacts, leads and accounts. With a personal account, the test leaves from that account and counts towards its limit.
+
+### Attachments
+
+The paperclip of the body, or the "Attachments" field under it, adds files, as in EspoCRM's email template form; every email of the mass email carries them. When a shared template with attachments is changed, its private copy gets copies of the files: the shared template keeps its own.
+
+### Placeholders
+
+Just above the body, EspoCRM's own placeholder tool: pick an entity ("Person" covers contacts, leads, accounts and users) and a field, then "Insert" puts `{Person.firstName}` where the cursor was in the body, or at its end.
 
 ### Unsubscribe link
 
@@ -83,7 +91,7 @@ The installation adds "New Mass Email" to the side menu, right after "Emails", a
 - Sending through a personal account: an active personal email account with its SMTP set up, and a role that allows personal email accounts.
 - Non-admin users must be able to create email templates and to read and edit their own: the subject and body are stored in one.
 
-The interface is available in English and French.
+The interface is translated into English, French, German, Spanish (Spain and Mexico), Italian, Portuguese (Brazil and Portugal), Dutch, Russian, Polish, Ukrainian and Turkish. It reuses EspoCRM's own labels where they exist (Schedule Send, Scheduled, Sending, Send Test, Placeholders, Now, the queue statuses…), so in EspoCRM's other languages most of it is translated too, and the few texts of its own show in English. Corrections from native speakers are welcome.
 
 ## Good to know
 
@@ -97,7 +105,7 @@ The interface is available in English and French.
 
 - The `SimpleMassEmail` module replaces the native mass email views (`metadata/clientDefs/MassEmail.json`): `recordViews.edit` for the two-column form, `recordViews.detail` for the record and its sending buttons.
 - The subject and body are stored in an internal email template, flagged `oneOff`, assigned to its author with their default team and linked through `emailTemplateId`. A shared template is never modified: if it is changed in the form, a private copy is created.
-- Sending or scheduling saves the `Pending` status, with the chosen date, or an empty date for "now". On every save, API included, the `SendingStatus` hook replaces it with `Sending` (system or group SMTP) or `Throttled` ("Sending in batches", personal account), and an empty date becomes the time of the save.
+- Sending or scheduling saves the `Pending` status, with the chosen date, or an empty date for "now". On every save, API included, the `SendingStatus` hook replaces it with `Sending` (system or group SMTP) or `Throttled` (personal account); both show as EspoCRM's "Sending", and an empty date becomes the time of the save.
 - These two statuses keep the mass email away from the native `ProcessMassEmail` job. The `SimpleMassEmailSendPersonal` job, scheduled every minute, sends them at their date with EspoCRM's `SendingProcessor`: unsubscribe link and headers, campaign tracking, hourly limit `massEmailMaxPerHourCount`. Both jobs therefore never send the same mass email, and an uninstall cannot trigger a mass sending all at once.
 - For a personal account, the `SendingProcessor` gets the account's SMTP and sends one email at a time, after checking the limit. The sendings are recorded in the internal `SimpleMassEmailSend` entity, which outlives a deleted mass email. The unsubscribe link is enforced (`massEmailDisableMandatoryOptOutLink` is ignored).
 - The module is bundled: `lib/init.js` is declared in `metadata/app/client.json` (`scriptList`).
