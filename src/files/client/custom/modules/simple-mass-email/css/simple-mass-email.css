@@ -37,7 +37,28 @@
 .simple-mass-email-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
     column-gap: 16px;
+    margin-bottom: 12px;
+}
+
+.simple-mass-email-pair:last-child {
+    margin-bottom: 0;
+}
+
+/*
+ * The labels of a pair share one row, as high as the longest one: whatever the language, a label
+ * on two lines no longer pushes its field below the other one.
+ */
+.simple-mass-email-pair > .simple-mass-email-row {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    margin-bottom: 0;
+}
+
+.simple-mass-email-pair > .simple-mass-email-row > .control-label {
+    align-self: end;
 }
 
 .simple-mass-email-row {
