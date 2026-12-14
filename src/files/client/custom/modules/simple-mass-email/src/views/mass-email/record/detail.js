@@ -27,6 +27,9 @@ import {
     getSentMessage,
 } from 'simple-mass-email:views/mass-email/helpers/sending';
 
+// While a sending runs, the record refreshes itself: the user sees it start and progress.
+const REFRESH_INTERVAL = 20000;
+
 // The sending actions available in each state.
 const STATE_ACTIONS = {
     draft: ['sendNow'],
@@ -63,6 +66,20 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
         this.updateSendingButtons();
 
         this.listenTo(this.model, 'sync', () => this.updateSendingButtons());
+
+        this.setupRefresh();
+    }
+
+    setupRefresh() {
+        const timer = setInterval(() => {
+            if (document.hidden || getSendingState(this, this.model) !== 'running') {
+                return;
+            }
+
+            this.model.fetch();
+        }, REFRESH_INTERVAL);
+
+        this.once('remove', () => clearInterval(timer));
     }
 
     updateSendingButtons() {
@@ -112,31 +129,29 @@ class SimpleMassEmailDetailView extends MassEmailDetailView {
     modifyDetailLayout(layout) {
         super.modifyDetailLayout(layout);
 
-        if (this.model.get('emailAccountId')) {
-            layout.push({
-                customLabel: this.translate('EmailAccount', 'scopeNames'),
-                rows: [
-                    [
-                        {name: 'dailyLimit'},
-                        {name: 'sendingProgress'},
-                    ],
-                ],
-            });
+        // Where the sending stands, first and in plain words, whatever the state.
+        layout.unshift({
+            rows: [
+                [{name: 'sendingProgress'}],
+            ],
+        });
+
+        if (!this.model.get('emailAccountId')) {
+            return;
+        }
+
+        // The limit of a personal account, with the other SMTP settings.
+        const smtpPanel = layout.find(panel =>
+            (panel.rows || []).some(row => (row || []).some(cell => cell && cell.name === 'smtpAccount'))
+        );
+
+        if (smtpPanel) {
+            smtpPanel.rows.push([{name: 'dailyLimit'}, false]);
 
             return;
         }
 
-        if (this.model.get('sendingProgress')) {
-            layout.push({
-                customLabel: this.getLanguage().translateOption('Sending', 'status', 'Email'),
-                rows: [
-                    [
-                        {name: 'sendingProgress'},
-                        false,
-                    ],
-                ],
-            });
-        }
+        layout.push({rows: [[{name: 'dailyLimit'}, false]]});
     }
 }
 

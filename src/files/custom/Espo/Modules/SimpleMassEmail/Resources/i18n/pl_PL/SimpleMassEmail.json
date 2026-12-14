@@ -7,7 +7,12 @@
         "Cancel schedule": "Anuluj planowanie",
         "Pause": "Wstrzymaj",
         "campaignRequiredHint": "Twoja rola wymaga kampanii, którą możesz edytować.",
-        "Later": "Później"
+        "Later": "Później",
+        "stateDraft": "Jeszcze nie wysłano. Kliknij Wyślij teraz albo edytuj wiadomość, aby ją zaplanować.",
+        "stateScheduled": "Zostanie wysłana automatycznie {date}.",
+        "stateStarting": "Start: pierwsze wiadomości wyjdą w ciągu minuty.",
+        "stateComplete": "Wysyłka zakończona.",
+        "stateFailed": "Wysyłka zatrzymana: powód podają Twoje powiadomienia. Wyślij teraz wznawia wysyłkę do pozostałych odbiorców."
     },
     "messages": {
         "confirmSend": "Wiadomość zostanie teraz wysłana do wszystkich odbiorców. Kontynuować?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Tylko właściciel tego osobistego konta pocztowego może wysłać lub zmienić tę wiadomość masową.",
         "sendStarted": "Wysyłka rozpocznie się w ciągu około minuty.",
         "scheduleCancelled": "Planowanie anulowane: wiadomość masowa wróciła do wersji roboczej.",
-        "sendingPaused": "Wysyłka wstrzymana. Wyślij ponownie, aby wznowić dla pozostałych odbiorców."
+        "sendingPaused": "Wysyłka wstrzymana. Wyślij ponownie, aby wznowić dla pozostałych odbiorców.",
+        "issueCronDisabled": "Nic nie może zostać wysłane: harmonogram EspoCRM (cron) jest wyłączony. Administrator musi go włączyć w Administracja → Ustawienia.",
+        "issueJobInactive": "Nic nie może zostać wysłane: zadanie wysyłki Simple Mass Email nie jest aktywne. Administrator musi je włączyć w Administracja → Zaplanowane zadania.",
+        "issueNotRunning": "Nic jeszcze nie wyszło: harmonogram EspoCRM (cron) nie działał od {date}. Administrator musi sprawdzić, czy cron uruchamia się co minutę (Administracja → Zaplanowane zadania).",
+        "issueNeverRun": "Nic jeszcze nie wyszło: harmonogram EspoCRM (cron) nigdy nie uruchomił zadania wysyłki. Administrator musi sprawdzić, czy cron uruchamia się co minutę (Administracja → Zaplanowane zadania)."
     }
 }

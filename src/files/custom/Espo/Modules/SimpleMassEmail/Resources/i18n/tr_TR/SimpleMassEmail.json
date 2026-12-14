@@ -7,7 +7,12 @@
         "Cancel schedule": "Planlamayı iptal et",
         "Pause": "Duraklat",
         "campaignRequiredHint": "Rolünüz, düzenleyebileceğiniz bir kampanya gerektiriyor.",
-        "Later": "Daha sonra"
+        "Later": "Daha sonra",
+        "stateDraft": "Henüz gönderilmedi. Şimdi gönder düğmesine tıklayın veya planlamak için düzenleyin.",
+        "stateScheduled": "{date} tarihinde otomatik olarak gönderilecek.",
+        "stateStarting": "Başlıyor: ilk epostalar bir dakika içinde gider.",
+        "stateComplete": "Gönderim tamamlandı.",
+        "stateFailed": "Gönderim durdu: nedeni bildirimlerinizde yazıyor. Şimdi gönder, kalan alıcılarla devam eder."
     },
     "messages": {
         "confirmSend": "Eposta şimdi tüm alıcılara gönderilecek. Devam edilsin mi?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Bu toplu epostayı yalnızca bu kişisel eposta hesabının sahibi gönderebilir veya değiştirebilir.",
         "sendStarted": "Gönderim yaklaşık bir dakika içinde başlar.",
         "scheduleCancelled": "Planlama iptal edildi: toplu eposta yeniden taslak oldu.",
-        "sendingPaused": "Gönderim duraklatıldı. Kalan alıcılarla devam etmek için yeniden gönderin."
+        "sendingPaused": "Gönderim duraklatıldı. Kalan alıcılarla devam etmek için yeniden gönderin.",
+        "issueCronDisabled": "Hiçbir şey gönderilemez: EspoCRM'nin zamanlayıcısı (cron) devre dışı. Bir yöneticinin bunu Yönetim → Ayarlar bölümünden etkinleştirmesi gerekir.",
+        "issueJobInactive": "Hiçbir şey gönderilemez: Simple Mass Email gönderim görevi etkin değil. Bir yöneticinin bunu Yönetim → Zamanlanmış Görevler bölümünden etkinleştirmesi gerekir.",
+        "issueNotRunning": "Henüz hiçbir şey gönderilmedi: EspoCRM'nin zamanlayıcısı (cron) {date} tarihinden beri çalışmadı. Bir yöneticinin cron'un her dakika çalıştığını kontrol etmesi gerekir (Yönetim → Zamanlanmış Görevler).",
+        "issueNeverRun": "Henüz hiçbir şey gönderilmedi: EspoCRM'nin zamanlayıcısı (cron) gönderim görevini hiç çalıştırmadı. Bir yöneticinin cron'un her dakika çalıştığını kontrol etmesi gerekir (Yönetim → Zamanlanmış Görevler)."
     }
 }

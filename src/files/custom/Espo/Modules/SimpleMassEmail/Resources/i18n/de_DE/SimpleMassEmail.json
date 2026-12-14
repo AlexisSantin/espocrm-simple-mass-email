@@ -7,7 +7,12 @@
         "Cancel schedule": "Planung abbrechen",
         "Pause": "Pausieren",
         "campaignRequiredHint": "Ihre Rolle erfordert eine Kampagne, die Sie bearbeiten dürfen.",
-        "Later": "Später"
+        "Later": "Später",
+        "stateDraft": "Noch nicht gesendet. Klicken Sie auf „Jetzt senden“ oder bearbeiten Sie die Massen-E-Mail, um sie zu planen.",
+        "stateScheduled": "Wird automatisch am {date} gesendet.",
+        "stateStarting": "Start: Die ersten E-Mails gehen innerhalb einer Minute raus.",
+        "stateComplete": "Versand abgeschlossen.",
+        "stateFailed": "Versand gestoppt: Ihre Benachrichtigungen nennen den Grund. „Jetzt senden“ setzt mit den restlichen Empfängern fort."
     },
     "messages": {
         "confirmSend": "Die E-Mail wird jetzt an alle Empfänger gesendet. Fortfahren?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Nur der Inhaber dieses persönlichen E-Mail-Kontos kann diese Massen-E-Mail senden oder ändern.",
         "sendStarted": "Der Versand beginnt in etwa einer Minute.",
         "scheduleCancelled": "Planung abgebrochen: Die Massen-E-Mail ist wieder ein Entwurf.",
-        "sendingPaused": "Versand pausiert. Senden Sie sie erneut, um mit den restlichen Empfängern fortzufahren."
+        "sendingPaused": "Versand pausiert. Senden Sie sie erneut, um mit den restlichen Empfängern fortzufahren.",
+        "issueCronDisabled": "Nichts kann gesendet werden: Der Planer von EspoCRM (Cron) ist deaktiviert. Ein Administrator muss ihn unter Administration → Einstellungen aktivieren.",
+        "issueJobInactive": "Nichts kann gesendet werden: Der Versandjob von Simple Mass Email ist nicht aktiv. Ein Administrator muss ihn unter Administration → Geplante Jobs aktivieren.",
+        "issueNotRunning": "Noch nichts gesendet: Der Planer von EspoCRM (Cron) ist seit {date} nicht gelaufen. Ein Administrator muss prüfen, ob Cron jede Minute läuft (Administration → Geplante Jobs).",
+        "issueNeverRun": "Noch nichts gesendet: Der Planer von EspoCRM (Cron) hat den Versandjob noch nie gestartet. Ein Administrator muss prüfen, ob Cron jede Minute läuft (Administration → Geplante Jobs)."
     }
 }

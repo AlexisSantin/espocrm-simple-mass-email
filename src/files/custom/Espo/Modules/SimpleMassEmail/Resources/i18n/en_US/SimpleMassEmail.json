@@ -7,7 +7,12 @@
         "Cancel schedule": "Cancel schedule",
         "Pause": "Pause",
         "campaignRequiredHint": "Your role requires a campaign that you can edit.",
-        "Later": "Later"
+        "Later": "Later",
+        "stateDraft": "Not sent yet. Click Send now, or Edit to schedule it.",
+        "stateScheduled": "Will be sent automatically on {date}.",
+        "stateStarting": "Starting: the first emails leave within a minute.",
+        "stateComplete": "Sending finished.",
+        "stateFailed": "Sending stopped: your notifications give the reason. Send now resumes with the remaining recipients."
     },
     "messages": {
         "confirmSend": "The email will be sent now to all the targets. Continue?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Only the owner of this personal email account can send or change this mass email.",
         "sendStarted": "Sending starts within about a minute.",
         "scheduleCancelled": "Schedule cancelled: the mass email is back to draft.",
-        "sendingPaused": "Sending paused. Send it again to resume with the remaining recipients."
+        "sendingPaused": "Sending paused. Send it again to resume with the remaining recipients.",
+        "issueCronDisabled": "Nothing can leave: EspoCRM's scheduler (cron) is disabled. An administrator must enable it in Administration → Settings.",
+        "issueJobInactive": "Nothing can leave: the Simple Mass Email sending job is not active. An administrator must activate it in Administration → Scheduled Jobs.",
+        "issueNotRunning": "Nothing has left yet: EspoCRM's scheduler (cron) has not run since {date}. An administrator must check that cron runs every minute (Administration → Scheduled Jobs).",
+        "issueNeverRun": "Nothing has left yet: EspoCRM's scheduler (cron) has never run the sending job. An administrator must check that cron runs every minute (Administration → Scheduled Jobs)."
     }
 }

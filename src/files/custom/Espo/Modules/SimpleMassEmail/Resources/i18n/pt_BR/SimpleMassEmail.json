@@ -7,7 +7,12 @@
         "Cancel schedule": "Cancelar agendamento",
         "Pause": "Pausar",
         "campaignRequiredHint": "Sua função exige uma campanha que você possa editar.",
-        "Later": "Mais tarde"
+        "Later": "Mais tarde",
+        "stateDraft": "Ainda não enviado. Clique em Enviar agora, ou edite-o para agendá-lo.",
+        "stateScheduled": "Será enviado automaticamente em {date}.",
+        "stateStarting": "Iniciando: os primeiros e-mails saem em até um minuto.",
+        "stateComplete": "Envio concluído.",
+        "stateFailed": "Envio interrompido: suas notificações informam o motivo. Enviar agora retoma com os destinatários restantes."
     },
     "messages": {
         "confirmSend": "O e-mail será enviado agora para todos os destinatários. Continuar?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Somente o proprietário desta conta de e-mail pessoal pode enviar ou alterar este e-mail em massa.",
         "sendStarted": "O envio começa em cerca de um minuto.",
         "scheduleCancelled": "Agendamento cancelado: o e-mail em massa voltou a ser rascunho.",
-        "sendingPaused": "Envio pausado. Envie novamente para retomar com os destinatários restantes."
+        "sendingPaused": "Envio pausado. Envie novamente para retomar com os destinatários restantes.",
+        "issueCronDisabled": "Nada pode sair: o agendador do EspoCRM (cron) está desativado. Um administrador deve ativá-lo em Administração → Configurações.",
+        "issueJobInactive": "Nada pode sair: a tarefa de envio do Simple Mass Email não está ativa. Um administrador deve ativá-la em Administração → Tarefas agendadas.",
+        "issueNotRunning": "Nada saiu ainda: o agendador do EspoCRM (cron) não roda desde {date}. Um administrador deve verificar se o cron roda a cada minuto (Administração → Tarefas agendadas).",
+        "issueNeverRun": "Nada saiu ainda: o agendador do EspoCRM (cron) nunca executou a tarefa de envio. Um administrador deve verificar se o cron roda a cada minuto (Administração → Tarefas agendadas)."
     }
 }

@@ -7,7 +7,12 @@
         "Cancel schedule": "Planning annuleren",
         "Pause": "Pauzeren",
         "campaignRequiredHint": "Uw rol vereist een campagne die u kunt bewerken.",
-        "Later": "Later"
+        "Later": "Later",
+        "stateDraft": "Nog niet verzonden. Klik op Nu verzenden, of bewerk de e-mail om hem in te plannen.",
+        "stateScheduled": "Wordt automatisch verzonden op {date}.",
+        "stateStarting": "Starten: de eerste e-mails gaan binnen een minuut weg.",
+        "stateComplete": "Verzenden voltooid.",
+        "stateFailed": "Verzenden gestopt: uw meldingen geven de reden. Nu verzenden gaat verder met de resterende ontvangers."
     },
     "messages": {
         "confirmSend": "De e-mail wordt nu naar alle ontvangers verzonden. Doorgaan?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Alleen de eigenaar van dit persoonlijke e-mailaccount kan deze verzamel-e-mail verzenden of wijzigen.",
         "sendStarted": "Het verzenden begint binnen ongeveer een minuut.",
         "scheduleCancelled": "Planning geannuleerd: de verzamel-e-mail is weer een concept.",
-        "sendingPaused": "Verzenden gepauzeerd. Verzend opnieuw om verder te gaan met de resterende ontvangers."
+        "sendingPaused": "Verzenden gepauzeerd. Verzend opnieuw om verder te gaan met de resterende ontvangers.",
+        "issueCronDisabled": "Er kan niets weg: de planner van EspoCRM (cron) is uitgeschakeld. Een beheerder moet hem inschakelen via Beheer → Instellingen.",
+        "issueJobInactive": "Er kan niets weg: de verzendtaak van Simple Mass Email is niet actief. Een beheerder moet hem activeren via Beheer → Geplande taken.",
+        "issueNotRunning": "Er is nog niets verzonden: de planner van EspoCRM (cron) heeft niet meer gedraaid sinds {date}. Een beheerder moet controleren of cron elke minuut draait (Beheer → Geplande taken).",
+        "issueNeverRun": "Er is nog niets verzonden: de planner van EspoCRM (cron) heeft de verzendtaak nog nooit uitgevoerd. Een beheerder moet controleren of cron elke minuut draait (Beheer → Geplande taken)."
     }
 }

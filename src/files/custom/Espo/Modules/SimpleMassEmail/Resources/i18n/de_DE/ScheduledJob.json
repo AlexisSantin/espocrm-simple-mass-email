@@ -1,7 +1,7 @@
 {
     "options": {
         "job": {
-            "SimpleMassEmailSendPersonal": "Simple Mass Email: Versand über persönliche Konten"
+            "SimpleMassEmailSendPersonal": "Simple Mass Email: Versand"
         }
     }
 }

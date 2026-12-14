@@ -20,37 +20,101 @@
  ************************************************************************/
 
 /**
- * Progress of a mass email sent in batches through a personal account.
+ * Where the sending of a mass email stands, in plain words: not sent yet, scheduled, starting,
+ * progress, finished or stopped, and a warning when nothing can leave.
  */
 
 import BaseFieldView from 'views/fields/base';
+import {getSendingState} from 'simple-mass-email:views/mass-email/helpers/sending';
 
 class SimpleMassEmailSendingProgressFieldView extends BaseFieldView {
 
     // language=Handlebars
     detailTemplateContent = `
+        {{#if warning}}<div class="alert alert-warning simple-mass-email-alert">{{warning}}</div>{{/if}}
         {{#each lines}}<div>{{this}}</div>{{/each}}
     `;
 
+    getAttributeList() {
+        return [...super.getAttributeList(), 'status', 'startAt'];
+    }
+
+    setup() {
+        super.setup();
+
+        this.listenTo(this.model, 'change:status change:startAt', () => {
+            if (this.isRendered()) {
+                this.reRender();
+            }
+        });
+    }
+
     data() {
-        return {...super.data(), lines: this.getLines()};
+        return {
+            ...super.data(),
+            isNotEmpty: true,
+            warning: this.getWarning(),
+            lines: this.getLines(),
+        };
+    }
+
+    /**
+     * Why nothing leaves, when EspoCRM's scheduler does not run the sending job.
+     */
+    getWarning() {
+        const progress = this.model.get(this.name) || {};
+
+        if (getSendingState(this, this.model) !== 'running' || !progress.issue) {
+            return null;
+        }
+
+        if (progress.issue === 'notRunning' && progress.jobLastRun) {
+            return this.format('issueNotRunning', {date: this.getDateTime().toDisplay(progress.jobLastRun)}, 'messages');
+        }
+
+        const key = {
+            cronDisabled: 'issueCronDisabled',
+            jobInactive: 'issueJobInactive',
+            notRunning: 'issueNeverRun',
+        }[progress.issue];
+
+        return key ? this.translate(key, 'messages', 'SimpleMassEmail') : null;
     }
 
     getLines() {
-        const progress = this.model.get(this.name);
+        const progress = this.model.get(this.name) || {};
+        const state = getSendingState(this, this.model);
+        const hasQueue = (progress.sent || 0) + (progress.pending || 0) + (progress.failed || 0) > 0;
 
-        if (!progress) {
-            return [];
+        if (state === 'draft') {
+            return [this.translate('stateDraft', 'labels', 'SimpleMassEmail')];
+        }
+
+        if (state === 'scheduled') {
+            return [this.format('stateScheduled', {date: this.getDateTime().toDisplay(this.model.get('startAt'))})];
+        }
+
+        if (state === 'running' && !hasQueue) {
+            return progress.issue ? [] : [this.translate('stateStarting', 'labels', 'SimpleMassEmail')];
+        }
+
+        const lines = [];
+
+        if (state === 'done') {
+            lines.push(this.translate('stateComplete', 'labels', 'SimpleMassEmail'));
+        }
+
+        if (state === 'failed') {
+            lines.push(this.translate('stateFailed', 'labels', 'SimpleMassEmail'));
         }
 
         // The statuses of the queue, as EspoCRM translates them.
-        const counts = [
-            ['Sent', progress.sent],
-            ['Pending', progress.pending],
-            ['Failed', progress.failed],
-        ].map(([status, count]) => this.getLanguage().translateOption(status, 'status', 'EmailQueueItem') + ': ' + count);
-
-        const lines = [counts.join(' · ')];
+        lines.push([
+            ['Sent', progress.sent || 0],
+            ['Pending', progress.pending || 0],
+            ['Failed', progress.failed || 0],
+        ].map(([status, count]) => this.getLanguage().translateOption(status, 'status', 'EmailQueueItem') + ': ' + count)
+            .join(' · '));
 
         // A personal account: its limit over 24 hours.
         if (!progress.limit) {
@@ -74,8 +138,8 @@ class SimpleMassEmailSendingProgressFieldView extends BaseFieldView {
         return lines;
     }
 
-    format(key, values) {
-        let text = this.translate(key, 'labels', 'SimpleMassEmail');
+    format(key, values, category = 'labels') {
+        let text = this.translate(key, category, 'SimpleMassEmail');
 
         Object.keys(values).forEach(name => {
             text = text.replace(`{${name}}`, values[name]);

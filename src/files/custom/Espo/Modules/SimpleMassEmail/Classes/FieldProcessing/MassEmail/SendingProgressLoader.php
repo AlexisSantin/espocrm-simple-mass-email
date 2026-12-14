@@ -22,22 +22,34 @@
 
 namespace Espo\Modules\SimpleMassEmail\Classes\FieldProcessing\MassEmail;
 
+use Espo\Core\Field\DateTime;
 use Espo\Core\FieldProcessing\Loader;
 use Espo\Core\FieldProcessing\Loader\Params;
+use Espo\Core\Utils\Config;
 use Espo\Modules\Crm\Entities\EmailQueueItem;
 use Espo\Modules\Crm\Entities\MassEmail;
+use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Runner;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\SendLog;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
 
 /**
+ * Where the sending stands, for the record view: counts, the limit of a personal account, and
+ * whether EspoCRM's scheduler runs the sending job at all (without it, nothing ever leaves).
+ *
  * @implements Loader<MassEmail>
  */
 class SendingProgressLoader implements Loader
 {
+    private const JOB = 'SimpleMassEmailSendPersonal';
+
+    /** The job runs every minute: later than this, it is not running. */
+    private const LATE_MINUTES = 3;
+
     public function __construct(
         private EntityManager $entityManager,
         private SendLog $sendLog,
+        private Config $config,
     ) {}
 
     public function process(Entity $entity, Params $params): void
@@ -51,15 +63,13 @@ class SendingProgressLoader implements Loader
         $failed = $this->countItems($entity, EmailQueueItem::STATUS_FAILED);
         $accountId = $entity->get('emailAccountId');
 
-        if (!$accountId && $pending + $sent + $failed === 0) {
-            return;
-        }
-
         $progress = (object) [
             'sent' => $sent,
             'failed' => $failed,
             'pending' => $pending,
         ];
+
+        $this->addSchedulerIssue($entity, $progress);
 
         if ($accountId) {
             $limit = max(1, (int) $entity->get('dailyLimit'));
@@ -71,6 +81,53 @@ class SendingProgressLoader implements Loader
         }
 
         $entity->set('sendingProgress', $progress);
+    }
+
+    /**
+     * For a mass email due to be sent: is anything going to send it?
+     */
+    private function addSchedulerIssue(MassEmail $entity, object $progress): void
+    {
+        $startAt = $entity->get('startAt');
+
+        if (
+            !in_array($entity->getStatus(), [Runner::STATUS_SENDING, Runner::STATUS_THROTTLED], true) ||
+            !$startAt ||
+            DateTime::fromString($startAt)->isGreaterThan(DateTime::createNow())
+        ) {
+            return;
+        }
+
+        if ($this->config->get('cronDisabled')) {
+            $progress->issue = 'cronDisabled';
+
+            return;
+        }
+
+        $job = $this->entityManager
+            ->getRDBRepository('ScheduledJob')
+            ->where(['job' => self::JOB])
+            ->findOne();
+
+        if (!$job || $job->get('status') !== 'Active') {
+            $progress->issue = 'jobInactive';
+
+            return;
+        }
+
+        $lastRun = $job->get('lastRun');
+        $threshold = DateTime::createNow()->addMinutes(-self::LATE_MINUTES);
+
+        $progress->jobLastRun = $lastRun;
+
+        // Leave the job time for its first run after the sending was asked for.
+        if (DateTime::fromString($startAt)->isGreaterThan($threshold)) {
+            return;
+        }
+
+        if (!$lastRun || $threshold->isGreaterThan(DateTime::fromString($lastRun))) {
+            $progress->issue = 'notRunning';
+        }
     }
 
     private function countItems(MassEmail $massEmail, string $status): int

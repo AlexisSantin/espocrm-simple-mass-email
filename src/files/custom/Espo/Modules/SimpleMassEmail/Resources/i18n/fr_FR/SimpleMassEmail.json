@@ -7,7 +7,12 @@
         "Cancel schedule": "Annuler la planification",
         "Pause": "Mettre en pause",
         "campaignRequiredHint": "Votre rôle exige une campagne que vous pouvez modifier.",
-        "Later": "Plus tard"
+        "Later": "Plus tard",
+        "stateDraft": "Pas encore envoyé. Cliquez sur Envoyer maintenant, ou modifiez-le pour le planifier.",
+        "stateScheduled": "Partira automatiquement le {date}.",
+        "stateStarting": "Démarrage : les premiers emails partent dans la minute.",
+        "stateComplete": "Envoi terminé.",
+        "stateFailed": "Envoi arrêté : vos notifications en donnent la raison. Envoyer maintenant reprend avec les destinataires restants."
     },
     "messages": {
         "confirmSend": "L'email sera envoyé maintenant à toutes les cibles. Continuer ?",
@@ -23,6 +28,10 @@
         "notAccountOwner": "Seul le propriétaire de ce compte email personnel peut envoyer ou modifier cet email groupé.",
         "sendStarted": "L'envoi démarre dans une minute environ.",
         "scheduleCancelled": "Planification annulée : l'email groupé repasse en brouillon.",
-        "sendingPaused": "Envoi mis en pause. Renvoyez-le pour reprendre avec les destinataires restants."
+        "sendingPaused": "Envoi mis en pause. Renvoyez-le pour reprendre avec les destinataires restants.",
+        "issueCronDisabled": "Rien ne peut partir : le planificateur d'EspoCRM (cron) est désactivé. Un administrateur doit l'activer dans Administration → Paramètres.",
+        "issueJobInactive": "Rien ne peut partir : la tâche d'envoi de Simple Mass Email n'est pas active. Un administrateur doit l'activer dans Administration → Tâches planifiées.",
+        "issueNotRunning": "Rien n'est encore parti : le planificateur d'EspoCRM (cron) n'a pas tourné depuis le {date}. Un administrateur doit vérifier que le cron tourne chaque minute (Administration → Tâches planifiées).",
+        "issueNeverRun": "Rien n'est encore parti : le planificateur d'EspoCRM (cron) n'a jamais lancé la tâche d'envoi. Un administrateur doit vérifier que le cron tourne chaque minute (Administration → Tâches planifiées)."
     }
 }

@@ -18,7 +18,7 @@ With Simple Mass Email:
 - **Subject, body and attachments are written in the form**, without a separate email template, with EspoCRM's placeholder tool just above the body. You can also start from an existing template, which is never modified.
 - **Send now or later, on the page**: next to the target lists, choose "Now" or "Later" with a date and time, then click "Send now" or "Schedule Send". No window to open.
 - **Sending can leave from your own mailbox** (personal email account), with a limit per 24 hours: 200 contacts with a limit of 45 are sent over 5 days, on their own.
-- **The record follows the sending**: sent, waiting, next possible sending. You can pause, resume or cancel a schedule.
+- **The record says where the sending stands**, in plain words: not sent yet, scheduled for a date, starting, sent and waiting, finished or stopped. It refreshes itself while sending, and warns when EspoCRM's scheduler (cron) does not run, the one reason nothing ever leaves. You can pause, resume or cancel a schedule.
 
 ## Features
 
@@ -38,6 +38,8 @@ The record shows the state of the mass email and the available actions:
 | Suspended | Failed | Send now (resumes with the remaining recipients) |
 
 ![A mass email scheduled for tomorrow at 9:00](docs/screenshots/en/scheduled.png)
+
+At the top of the record, a panel says where the sending stands and what happens next: "Not sent yet", "Will be sent automatically on…", "Starting: the first emails leave within a minute", then the counts (sent, pending, failed), refreshed every 20 seconds while sending, and "Sending finished". If EspoCRM's scheduler does not run the sending job, nothing can leave: the panel then says why (cron disabled, the sending job inactive, or cron not run since a given time) and what an administrator must check in Administration → Scheduled Jobs.
 
 Pausing or cancelling a schedule puts the mass email back to draft. Sending it again resumes with the remaining recipients, without writing twice to the same person.
 
@@ -86,7 +88,7 @@ The installation adds "New Mass Email" to the side menu, right after "Emails", a
 ## Requirements
 
 - EspoCRM 10.0.3 or later (tested on 10.0.11 and 10.1.1), PHP 8.3 or later.
-- EspoCRM's cron must run every minute, as EspoCRM recommends: it starts the sendings.
+- EspoCRM's cron must run every minute, as EspoCRM recommends: it starts the sendings. Without it, nothing leaves, and the record of the mass email says so.
 - Sending through the system: an outbound address set up in Administration → Outbound Emails, with its SMTP account.
 - Sending through a personal account: an active personal email account with its SMTP set up, and a role that allows personal email accounts.
 - Non-admin users must be able to create email templates and to read and edit their own: the subject and body are stored in one.
