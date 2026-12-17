@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "24 saatlik toplu eposta sınırı"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Kişisel eposta hesabınızdan gönderilen toplu epostalar için: hesabın herhangi bir 24 saatlik dönemde gönderdiği en fazla eposta sayısı. Yeni toplu epostalar bu sınırla başlar. Yöneticinin sınırını yeniden izlemek için alanı boşaltın."
+    }
+}

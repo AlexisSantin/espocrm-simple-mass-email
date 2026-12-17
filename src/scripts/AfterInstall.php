@@ -33,6 +33,10 @@ use Espo\ORM\EntityManager;
  * Schedules the job that sends the mass emails, every minute (once, so that the schedule chosen
  * by the administrator is kept).
  *
+ * Adds the settings of Administration → Simple Mass Email that are missing, with their defaults:
+ * everything on, and a limit of 45 emails per 24 hours that users may change. Settings already
+ * saved by the administrator are kept.
+ *
  * Adds a "New Mass Email" link to the navigation (system tab list), right after Emails.
  *
  * - The link is shown only to users who have access to mass emails (`aclScope`, which follows
@@ -50,6 +54,13 @@ class AfterInstall
     private const SCHEDULING = '* * * * *';
     private const OLD_SCHEDULING = '*/10 * * * *';
 
+    private const SETTING_DEFAULTS = [
+        'simpleMassEmailEnabled' => true,
+        'simpleMassEmailPersonalSending' => true,
+        'simpleMassEmailDailyLimit' => 45,
+        'simpleMassEmailDailyLimitUserEditable' => true,
+    ];
+
     public function run(Container $container): void
     {
         $entityManager = $container->getByClass(EntityManager::class);
@@ -58,6 +69,8 @@ class AfterInstall
         $this->scheduleJob($entityManager);
 
         $config = $container->getByClass(Config::class);
+
+        $this->addMissingSettings($container, $config);
 
         if ($config->get(self::FLAG)) {
             return;
@@ -72,6 +85,24 @@ class AfterInstall
         }
 
         $configWriter->set(self::FLAG, true);
+        $configWriter->save();
+    }
+
+    private function addMissingSettings(Container $container, Config $config): void
+    {
+        $values = array_filter(
+            self::SETTING_DEFAULTS,
+            fn (string $name) => !$config->has($name),
+            ARRAY_FILTER_USE_KEY
+        );
+
+        if (!$values) {
+            return;
+        }
+
+        $configWriter = $container->getByClass(InjectableFactory::class)->create(ConfigWriter::class);
+
+        $configWriter->setMultiple($values);
         $configWriter->save();
     }
 

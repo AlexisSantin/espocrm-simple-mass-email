@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Activación",
+        "Personal email accounts": "Cuentas de correo personales"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Activar Simple Mass Email",
+        "simpleMassEmailPersonalSending": "Permitir el envío desde una cuenta de correo personal",
+        "simpleMassEmailDailyLimit": "Límite de envío cada 24 horas",
+        "simpleMassEmailDailyLimitUserEditable": "Los usuarios pueden cambiarlo"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Desactivado, los correos masivos se escriben y se envían con los formularios y la tarea propios de EspoCRM, y el límite desaparece de las Preferencias de los usuarios. Los correos masivos que ya se están enviando continúan hasta el final.",
+        "simpleMassEmailPersonalSending": "Permite a cada usuario enviar un correo masivo desde su propia cuenta de correo personal, dentro de un límite de envío cada 24 horas. Desactivado, solo pueden enviar la cuenta del sistema y las cuentas de grupo. Los correos masivos que ya se están enviando desde una cuenta personal continúan: vuelva a ponerlos en Borrador para detenerlos.",
+        "simpleMassEmailDailyLimit": "Número máximo de correos que una cuenta de correo personal envía en cualquier periodo de 24 horas, incluidos todos los correos masivos y las pruebas. Deje un margen por debajo del límite del proveedor de correo. Este valor se aplica a cada usuario que no haya elegido otro.",
+        "simpleMassEmailDailyLimitUserEditable": "Muestra el límite en las Preferencias de cada usuario (con las preferencias de correo) y en cada correo masivo. Un usuario que no haya elegido sigue su valor, incluso después de que lo cambie. Desmarcado, su valor se aplica a todos, incluidos los correos masivos que ya se están enviando."
+    }
+}

@@ -31,10 +31,12 @@ use Espo\Core\Api\ResponseComposer;
 use Espo\Core\Exceptions\Forbidden;
 use Espo\Entities\User;
 use Espo\Modules\Crm\Entities\MassEmail;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Accounts;
 
 /**
- * The personal email accounts of the current user only.
+ * The personal email accounts of the current user only. None when the administrator does not allow
+ * sending from a personal mailbox.
  */
 class GetPersonalAccounts implements Action
 {
@@ -42,6 +44,7 @@ class GetPersonalAccounts implements Action
         private Acl $acl,
         private User $user,
         private Accounts $accounts,
+        private Options $options,
     ) {}
 
     public function process(Request $request): Response
@@ -54,6 +57,10 @@ class GetPersonalAccounts implements Action
         }
 
         $list = [];
+
+        if (!$this->options->isPersonalSendingOn()) {
+            return ResponseComposer::json($list);
+        }
 
         foreach ($this->accounts->getListForUser($this->user) as $account) {
             $list[] = (object) [

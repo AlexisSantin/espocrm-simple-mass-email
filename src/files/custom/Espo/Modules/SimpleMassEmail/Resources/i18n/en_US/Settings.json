@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Activation",
+        "Personal email accounts": "Personal email accounts"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Enable Simple Mass Email",
+        "simpleMassEmailPersonalSending": "Allow sending from a personal email account",
+        "simpleMassEmailDailyLimit": "Sending limit per 24 hours",
+        "simpleMassEmailDailyLimitUserEditable": "Users can change it"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "When off, mass emails are written and sent with EspoCRM's own forms and job, and the limit leaves the users' Preferences. Mass emails already sending go on until they are finished.",
+        "simpleMassEmailPersonalSending": "Lets each user send a mass email from their own personal email account, within a sending limit per 24 hours. When off, only the system and group accounts can send. Mass emails already sending from a personal account go on: set them back to Draft to stop them.",
+        "simpleMassEmailDailyLimit": "Maximum number of emails a personal email account sends over any 24-hour period, all mass emails and tests included. Keep a margin below the limit of the email provider. This value applies to every user who has not chosen another one.",
+        "simpleMassEmailDailyLimitUserEditable": "Shows the limit in each user's Preferences (with the email preferences) and on each mass email. A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone, mass emails already sending included."
+    }
+}

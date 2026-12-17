@@ -32,6 +32,7 @@
         "issueCronDisabled": "Nothing can leave: EspoCRM's scheduler (cron) is disabled. An administrator must enable it in Administration → Settings.",
         "issueJobInactive": "Nothing can leave: the Simple Mass Email sending job is not active. An administrator must activate it in Administration → Scheduled Jobs.",
         "issueNotRunning": "Nothing has left yet: EspoCRM's scheduler (cron) has not run since {date}. An administrator must check that cron runs every minute (Administration → Scheduled Jobs).",
-        "issueNeverRun": "Nothing has left yet: EspoCRM's scheduler (cron) has never run the sending job. An administrator must check that cron runs every minute (Administration → Scheduled Jobs)."
+        "issueNeverRun": "Nothing has left yet: EspoCRM's scheduler (cron) has never run the sending job. An administrator must check that cron runs every minute (Administration → Scheduled Jobs).",
+        "personalSendingOff": "The administrator has turned off sending from a personal email account."
     }
 }

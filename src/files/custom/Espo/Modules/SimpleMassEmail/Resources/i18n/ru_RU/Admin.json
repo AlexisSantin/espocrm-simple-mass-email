@@ -1,0 +1,11 @@
+{
+    "labels": {
+        "Simple Mass Email": "Simple Mass Email"
+    },
+    "descriptions": {
+        "simpleMassEmail": "Включить или выключить Simple Mass Email, разрешить отправку с личных учетных записей эл. почты и задать их лимит отправки за 24 часа."
+    },
+    "keywords": {
+        "simpleMassEmail": "рассылка,массовая рассылка,личная,учетная запись,лимит,smtp"
+    }
+}

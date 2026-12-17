@@ -32,6 +32,7 @@
         "issueCronDisabled": "Rien ne peut partir : le planificateur d'EspoCRM (cron) est désactivé. Un administrateur doit l'activer dans Administration → Paramètres.",
         "issueJobInactive": "Rien ne peut partir : la tâche d'envoi de Simple Mass Email n'est pas active. Un administrateur doit l'activer dans Administration → Tâches planifiées.",
         "issueNotRunning": "Rien n'est encore parti : le planificateur d'EspoCRM (cron) n'a pas tourné depuis le {date}. Un administrateur doit vérifier que le cron tourne chaque minute (Administration → Tâches planifiées).",
-        "issueNeverRun": "Rien n'est encore parti : le planificateur d'EspoCRM (cron) n'a jamais lancé la tâche d'envoi. Un administrateur doit vérifier que le cron tourne chaque minute (Administration → Tâches planifiées)."
+        "issueNeverRun": "Rien n'est encore parti : le planificateur d'EspoCRM (cron) n'a jamais lancé la tâche d'envoi. Un administrateur doit vérifier que le cron tourne chaque minute (Administration → Tâches planifiées).",
+        "personalSendingOff": "L'administrateur a désactivé l'envoi depuis un compte email personnel."
     }
 }

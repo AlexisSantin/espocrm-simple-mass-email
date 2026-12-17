@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Etkinleştirme",
+        "Personal email accounts": "Kişisel eposta hesapları"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Simple Mass Email'i etkinleştir",
+        "simpleMassEmailPersonalSending": "Kişisel eposta hesabından gönderime izin ver",
+        "simpleMassEmailDailyLimit": "24 saatlik gönderim sınırı",
+        "simpleMassEmailDailyLimitUserEditable": "Kullanıcılar değiştirebilir"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Kapalıyken toplu epostalar EspoCRM'in kendi formları ve göreviyle yazılır ve gönderilir, sınır da kullanıcıların Tercihlerinden kalkar. Gönderimi süren toplu epostalar sonuna kadar devam eder.",
+        "simpleMassEmailPersonalSending": "Her kullanıcının, 24 saatlik bir gönderim sınırı içinde kendi kişisel eposta hesabından toplu eposta göndermesine izin verir. Kapalıyken yalnızca sistem hesabı ve grup hesapları gönderebilir. Kişisel bir hesaptan gönderimi süren toplu epostalar devam eder: durdurmak için onları Taslak durumuna geri alın.",
+        "simpleMassEmailDailyLimit": "Kişisel bir eposta hesabının herhangi bir 24 saatlik dönemde gönderdiği en fazla eposta sayısı; tüm toplu epostalar ve testler dahil. Eposta sağlayıcısının sınırının altında biraz pay bırakın. Bu değer, başka bir değer seçmemiş her kullanıcı için geçerlidir.",
+        "simpleMassEmailDailyLimitUserEditable": "Sınırı her kullanıcının Tercihlerinde (eposta tercihleriyle birlikte) ve her toplu epostada gösterir. Seçim yapmamış bir kullanıcı, siz değiştirdikten sonra da sizin değerinizi izler. İşaretli değilse değeriniz, gönderimi süren toplu epostalar dahil herkes için geçerlidir."
+    }
+}

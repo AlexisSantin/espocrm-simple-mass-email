@@ -27,7 +27,9 @@ use Espo\Core\Field\DateTime;
 use Espo\Core\Hook\Hook\BeforeSave;
 use Espo\Core\ORM\Repository\Option\SaveOption;
 use Espo\Entities\EmailAccount;
+use Espo\Modules\Crm\Entities\EmailQueueItem;
 use Espo\Modules\Crm\Entities\MassEmail;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Runner;
 use Espo\ORM\Entity;
 use Espo\ORM\EntityManager;
@@ -39,10 +41,22 @@ use Espo\ORM\Repository\Option\SaveOptions;
  * The native job only knows Pending and In Process, so it never sends them at the same time, and
  * if the extension is removed they stay untouched instead of leaving all at once.
  *
+ * When the administrator turns Simple Mass Email off, a mass email sent through the system or a
+ * group account goes to the native job again. Those already handed to the extension's job stay
+ * with it until they are finished, and so does every mass email of a personal account: the
+ * native job would send it through the system account, all at once. A paused mass email that
+ * already has recipients in its queue also stays with it when sent again: the native job would
+ * build the queue again and send the email a second time to those who already received it.
+ *
  * @implements BeforeSave<MassEmail>
  */
 class SendingStatus implements BeforeSave
 {
+    private const NATIVE_STATUSES = [
+        MassEmail::STATUS_PENDING,
+        MassEmail::STATUS_IN_PROCESS,
+    ];
+
     private const SENT_STATUSES = [
         MassEmail::STATUS_PENDING,
         MassEmail::STATUS_IN_PROCESS,
@@ -50,7 +64,10 @@ class SendingStatus implements BeforeSave
         Runner::STATUS_THROTTLED,
     ];
 
-    public function __construct(private EntityManager $entityManager) {}
+    public function __construct(
+        private EntityManager $entityManager,
+        private Options $options,
+    ) {}
 
     /**
      * @throws Forbidden
@@ -73,7 +90,9 @@ class SendingStatus implements BeforeSave
                 $entity->set('startAt', DateTime::createNow()->toString());
             }
 
-            $entity->setStatus($accountId ? Runner::STATUS_THROTTLED : Runner::STATUS_SENDING);
+            if ($this->isHandedOver($entity)) {
+                $entity->setStatus($accountId ? Runner::STATUS_THROTTLED : Runner::STATUS_SENDING);
+            }
         }
 
         if (!$accountId) {
@@ -90,5 +109,34 @@ class SendingStatus implements BeforeSave
         if ($account?->getEmailAddress()) {
             $entity->set('fromAddress', $account->getEmailAddress());
         }
+    }
+
+    /**
+     * Whether the extension's job sends this mass email, rather than the native one.
+     */
+    private function isHandedOver(MassEmail $entity): bool
+    {
+        if ($this->options->isEnabled() || $entity->get('emailAccountId')) {
+            return true;
+        }
+
+        $fetchedStatus = $entity->getFetched('status');
+
+        if (in_array($fetchedStatus, [Runner::STATUS_SENDING, Runner::STATUS_THROTTLED], true)) {
+            return true;
+        }
+
+        // Pending or In Process before: the native job is the one sending it.
+        if (in_array($fetchedStatus, self::NATIVE_STATUSES, true) || $entity->isNew()) {
+            return false;
+        }
+
+        return $this->entityManager
+            ->getRDBRepositoryByClass(EmailQueueItem::class)
+            ->where([
+                'massEmailId' => $entity->getId(),
+                'isTest' => false,
+            ])
+            ->count() > 0;
     }
 }

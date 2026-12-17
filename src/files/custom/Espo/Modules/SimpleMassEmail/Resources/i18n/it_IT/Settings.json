@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Attivazione",
+        "Personal email accounts": "Account email personali"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Attiva Simple Mass Email",
+        "simpleMassEmailPersonalSending": "Consenti l'invio da un account email personale",
+        "simpleMassEmailDailyLimit": "Limite di invio ogni 24 ore",
+        "simpleMassEmailDailyLimitUserEditable": "Modificabile dagli utenti"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Se disattivato, le email massive si scrivono e si inviano con i moduli e il job di EspoCRM, e il limite scompare dalle Preferenze degli utenti. Le email massive già in invio proseguono fino alla fine.",
+        "simpleMassEmailPersonalSending": "Permette a ogni utente di inviare un'email massiva dal proprio account email personale, entro un limite di invio ogni 24 ore. Se disattivato, possono inviare solo l'account di sistema e gli account di gruppo. Le email massive già in invio da un account personale proseguono: riportale in Bozza per fermarle.",
+        "simpleMassEmailDailyLimit": "Numero massimo di email che un account email personale invia in un qualsiasi periodo di 24 ore, comprese tutte le email massive e i test. Tieni un margine sotto il limite del provider. Questo valore si applica a ogni utente che non ne ha scelto un altro.",
+        "simpleMassEmailDailyLimitUserEditable": "Mostra il limite nelle Preferenze di ogni utente (con le preferenze email) e in ogni email massiva. Un utente che non ha scelto segue il tuo valore, anche dopo che lo cambi. Se non selezionato, il tuo valore si applica a tutti, comprese le email massive già in invio."
+    }
+}

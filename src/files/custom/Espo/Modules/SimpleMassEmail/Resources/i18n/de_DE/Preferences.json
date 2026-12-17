@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limit für Massen-E-Mails pro 24 Stunden"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Für Massen-E-Mails über Ihr persönliches E-Mail-Konto: die maximale Anzahl E-Mails, die es in einem beliebigen Zeitraum von 24 Stunden versendet. Neue Massen-E-Mails beginnen mit diesem Limit. Leeren Sie das Feld, um wieder dem Limit des Administrators zu folgen."
+    }
+}

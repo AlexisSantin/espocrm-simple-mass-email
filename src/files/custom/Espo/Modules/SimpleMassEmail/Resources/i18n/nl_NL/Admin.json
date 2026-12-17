@@ -1,0 +1,11 @@
+{
+    "labels": {
+        "Simple Mass Email": "Simple Mass Email"
+    },
+    "descriptions": {
+        "simpleMassEmail": "Simple Mass Email in- of uitschakelen, verzenden vanuit persoonlijke e-mailaccounts toestaan en hun verzendlimiet per 24 uur instellen."
+    },
+    "keywords": {
+        "simpleMassEmail": "verzamel-e-mail,nieuwsbrief,persoonlijk,e-mailaccount,limiet,smtp"
+    }
+}

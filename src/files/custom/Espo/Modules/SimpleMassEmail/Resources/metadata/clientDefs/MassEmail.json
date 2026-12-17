@@ -2,5 +2,9 @@
     "recordViews": {
         "detail": "simple-mass-email:views/mass-email/record/detail",
         "edit": "simple-mass-email:views/mass-email/record/edit"
+    },
+    "views": {
+        "detail": "simple-mass-email:views/mass-email/detail",
+        "edit": "simple-mass-email:views/mass-email/edit"
     }
 }

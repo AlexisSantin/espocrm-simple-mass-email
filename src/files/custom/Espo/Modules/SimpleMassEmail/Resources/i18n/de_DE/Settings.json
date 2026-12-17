@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Aktivierung",
+        "Personal email accounts": "Persönliche E-Mail-Konten"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Simple Mass Email aktivieren",
+        "simpleMassEmailPersonalSending": "Versand über ein persönliches E-Mail-Konto erlauben",
+        "simpleMassEmailDailyLimit": "Versandlimit pro 24 Stunden",
+        "simpleMassEmailDailyLimitUserEditable": "Von Benutzern änderbar"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Wenn deaktiviert, werden Massen-E-Mails mit den eigenen Formularen und dem Job von EspoCRM geschrieben und versendet, und das Limit verschwindet aus den Einstellungen der Benutzer. Massen-E-Mails, die bereits versendet werden, laufen bis zum Ende weiter.",
+        "simpleMassEmailPersonalSending": "Erlaubt jedem Benutzer, eine Massen-E-Mail über sein eigenes persönliches E-Mail-Konto zu senden, innerhalb eines Versandlimits pro 24 Stunden. Wenn deaktiviert, können nur das Systemkonto und die Gruppenkonten senden. Massen-E-Mails, die bereits über ein persönliches Konto versendet werden, laufen weiter: Setzen Sie sie auf Entwurf zurück, um sie zu stoppen.",
+        "simpleMassEmailDailyLimit": "Maximale Anzahl E-Mails, die ein persönliches E-Mail-Konto in einem beliebigen Zeitraum von 24 Stunden versendet, alle Massen-E-Mails und Tests eingeschlossen. Lassen Sie etwas Abstand zum Limit des E-Mail-Anbieters. Dieser Wert gilt für jeden Benutzer, der keinen anderen gewählt hat.",
+        "simpleMassEmailDailyLimitUserEditable": "Zeigt das Limit in den Einstellungen jedes Benutzers (bei den E-Mail-Einstellungen) und in jeder Massen-E-Mail. Ein Benutzer, der nichts gewählt hat, folgt Ihrem Wert, auch nachdem Sie ihn ändern. Wenn nicht angehakt, gilt Ihr Wert für alle, auch für Massen-E-Mails, die bereits versendet werden."
+    }
+}

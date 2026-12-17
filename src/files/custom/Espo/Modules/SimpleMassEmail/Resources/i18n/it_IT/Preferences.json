@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limite delle email massive ogni 24 ore"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Per le email massive inviate dal tuo account email personale: il numero massimo di email che invia in un qualsiasi periodo di 24 ore. Le nuove email massive partono con questo limite. Svuota il campo per seguire di nuovo il limite dell'amministratore."
+    }
+}

@@ -33,6 +33,8 @@ use Espo\ORM\EntityManager;
  * Removes the "New Mass Email" link added at installation: its label is translated by the
  * extension, which is no longer there. A link the administrator created with another label is kept.
  *
+ * Removes the settings of Administration → Simple Mass Email.
+ *
  * Not called on upgrades (EspoCRM skips the uninstall "after" script of the replaced version).
  */
 class AfterUninstall
@@ -41,6 +43,14 @@ class AfterUninstall
     private const URL = '#MassEmail/create';
     private const TEXT = '$NewMassEmail';
     private const JOB = 'SimpleMassEmailSendPersonal';
+
+    /** The settings of Administration → Simple Mass Email. */
+    private const SETTING_LIST = [
+        'simpleMassEmailEnabled',
+        'simpleMassEmailPersonalSending',
+        'simpleMassEmailDailyLimit',
+        'simpleMassEmailDailyLimitUserEditable',
+    ];
 
     public function run(Container $container): void
     {
@@ -66,6 +76,12 @@ class AfterUninstall
 
         if ($config->has(self::FLAG)) {
             $configWriter->remove(self::FLAG);
+        }
+
+        foreach (self::SETTING_LIST as $name) {
+            if ($config->has($name)) {
+                $configWriter->remove($name);
+            }
         }
 
         $configWriter->save();

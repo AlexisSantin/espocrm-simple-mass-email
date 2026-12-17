@@ -32,6 +32,7 @@
         "issueCronDisabled": "Hiçbir şey gönderilemez: EspoCRM'nin zamanlayıcısı (cron) devre dışı. Bir yöneticinin bunu Yönetim → Ayarlar bölümünden etkinleştirmesi gerekir.",
         "issueJobInactive": "Hiçbir şey gönderilemez: Simple Mass Email gönderim görevi etkin değil. Bir yöneticinin bunu Yönetim → Zamanlanmış Görevler bölümünden etkinleştirmesi gerekir.",
         "issueNotRunning": "Henüz hiçbir şey gönderilmedi: EspoCRM'nin zamanlayıcısı (cron) {date} tarihinden beri çalışmadı. Bir yöneticinin cron'un her dakika çalıştığını kontrol etmesi gerekir (Yönetim → Zamanlanmış Görevler).",
-        "issueNeverRun": "Henüz hiçbir şey gönderilmedi: EspoCRM'nin zamanlayıcısı (cron) gönderim görevini hiç çalıştırmadı. Bir yöneticinin cron'un her dakika çalıştığını kontrol etmesi gerekir (Yönetim → Zamanlanmış Görevler)."
+        "issueNeverRun": "Henüz hiçbir şey gönderilmedi: EspoCRM'nin zamanlayıcısı (cron) gönderim görevini hiç çalıştırmadı. Bir yöneticinin cron'un her dakika çalıştığını kontrol etmesi gerekir (Yönetim → Zamanlanmış Görevler).",
+        "personalSendingOff": "Yönetici, kişisel eposta hesabından gönderimi kapattı."
     }
 }

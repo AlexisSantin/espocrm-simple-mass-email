@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limit wiadomości masowych na 24 godziny"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Dla wiadomości masowych wysyłanych z Twojego osobistego konta pocztowego: maksymalna liczba wiadomości wysyłanych w dowolnym okresie 24 godzin. Nowe wiadomości masowe zaczynają z tym limitem. Wyczyść pole, aby znów korzystać z limitu administratora."
+    }
+}

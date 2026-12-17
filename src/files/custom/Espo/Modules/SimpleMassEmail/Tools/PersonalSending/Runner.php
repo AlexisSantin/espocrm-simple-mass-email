@@ -34,6 +34,7 @@ use Espo\Modules\Crm\Entities\EmailQueueItem;
 use Espo\Modules\Crm\Entities\MassEmail;
 use Espo\Modules\Crm\Tools\MassEmail\QueueCreator;
 use Espo\Modules\Crm\Tools\MassEmail\SendingProcessor;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\ORM\EntityManager;
 use Throwable;
 
@@ -62,6 +63,7 @@ class Runner
         private Config $config,
         private Language $defaultLanguage,
         private Log $log,
+        private Options $options,
     ) {}
 
     public function run(): void
@@ -131,7 +133,8 @@ class Runner
 
         $this->failOptedOutItems($massEmail);
 
-        $limit = max(1, (int) $massEmail->get('dailyLimit'));
+        // The administrator's limit when users may not change it, even for a mass email saved before.
+        $limit = $this->options->getEffectiveDailyLimit($massEmail->get('dailyLimit'));
         // One email at a time: the quota is checked before each one, and a failure stops the run.
         $processor = $this->processorFactory->create($smtpParams, 1);
 

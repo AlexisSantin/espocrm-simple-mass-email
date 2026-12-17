@@ -45,7 +45,7 @@ Pausing or cancelling a schedule puts the mass email back to draft. Sending it a
 
 ### Sending from your own mailbox, with a limit
 
-Besides the system SMTP and the group accounts, the "SMTP Account" field lists your personal email accounts (those with an SMTP server set up). Pick one, then set the sending limit per 24 hours (45 by default):
+Besides the system SMTP and the group accounts, the "SMTP Account" field lists your personal email accounts (those with an SMTP server set up), when the administrator allows it. Pick one, then set the sending limit per 24 hours (your own limit from Preferences, else the administrator's, 45 by default):
 
 - the email leaves from your address;
 - the limit applies **to your account**, across all mass emails and tests, over any 24 hours, whatever way your provider counts a day;
@@ -77,6 +77,16 @@ As in EspoCRM, an unsubscribe link is added at the bottom of the email when the 
 ### Campaign
 
 A campaign is not required. A role that can only edit its own campaigns must however pick one (without a campaign, EspoCRM refuses the creation to such a role). The form says so and only offers that user's campaigns.
+
+## Administration
+
+Administration → Messaging → **Simple Mass Email**:
+
+- **Enable Simple Mass Email**. When off, mass emails are written and sent with EspoCRM's own forms and job. Mass emails already handed to the extension go on until they are finished, and so does every mass email of a personal account: EspoCRM's job would send it through the system account, all at once. A paused mass email sent again also stays with the extension, which resumes with the remaining recipients instead of sending to everyone again.
+- **Allow sending from a personal email account**, for the administrator alone to decide. When off, personal accounts are no longer offered and no mass email can start sending from one, test emails included. Those already sending go on: set them back to Draft to stop them.
+- **Sending limit per 24 hours** of a personal account (45 by default), with **Users can change it**. When ticked, each user can set their own limit in Preferences (General tab, with the email preferences) and change it on each mass email; a user who has not chosen follows the administrator's limit, even after it changes. When unticked, the administrator's limit applies to everyone, mass emails already sending included, and the form shows it read only.
+
+The limit shows in Preferences only for users who can write mass emails.
 
 ## Installation
 
@@ -111,7 +121,8 @@ The interface is translated into English, French, German, Spanish (Spain and Mex
 - These two statuses keep the mass email away from the native `ProcessMassEmail` job. The `SimpleMassEmailSendPersonal` job, scheduled every minute, sends them at their date with EspoCRM's `SendingProcessor`: unsubscribe link and headers, campaign tracking, hourly limit `massEmailMaxPerHourCount`. Both jobs therefore never send the same mass email, and an uninstall cannot trigger a mass sending all at once.
 - For a personal account, the `SendingProcessor` gets the account's SMTP and sends one email at a time, after checking the limit. The sendings are recorded in the internal `SimpleMassEmailSend` entity, which outlives a deleted mass email. The unsubscribe link is enforced (`massEmailDisableMandatoryOptOutLink` is ignored).
 - The module is bundled: `lib/init.js` is declared in `metadata/app/client.json` (`scriptList`).
-- `scripts/AfterInstall.php` adds the side menu entry (link `#MassEmail/create`, `aclScope` = `MassEmail`) after "Emails", schedules the sending job and assigns to their author the internal templates created without an assigned user. The `simpleMassEmailTabAdded` setting avoids bringing back a link the administrator removed. `scripts/AfterUninstall.php` removes the link and the job.
+- The settings are `simpleMassEmailEnabled`, `simpleMassEmailPersonalSending`, `simpleMassEmailDailyLimit` and `simpleMassEmailDailyLimitUserEditable`; a user's own limit is the `simpleMassEmailDailyLimit` preference, stored only when it differs from the administrator's. The server applies them: the `SimpleMassEmail/personalAccounts` route, the record hook `CheckPersonalSending`, the test action, the `SendingStatus` hook and the sending job. When the extension is off, `clientDefs.MassEmail.views` (edit and detail pages) use EspoCRM's own record views.
+- `scripts/AfterInstall.php` adds the missing settings with their defaults, adds the side menu entry (link `#MassEmail/create`, `aclScope` = `MassEmail`) after "Emails", schedules the sending job and assigns to their author the internal templates created without an assigned user. The `simpleMassEmailTabAdded` setting avoids bringing back a link the administrator removed. `scripts/AfterUninstall.php` removes the link, the job and the settings.
 
 ## License
 

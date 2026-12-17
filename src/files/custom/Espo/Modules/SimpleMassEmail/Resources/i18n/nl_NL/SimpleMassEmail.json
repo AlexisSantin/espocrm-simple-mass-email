@@ -32,6 +32,7 @@
         "issueCronDisabled": "Er kan niets weg: de planner van EspoCRM (cron) is uitgeschakeld. Een beheerder moet hem inschakelen via Beheer → Instellingen.",
         "issueJobInactive": "Er kan niets weg: de verzendtaak van Simple Mass Email is niet actief. Een beheerder moet hem activeren via Beheer → Geplande taken.",
         "issueNotRunning": "Er is nog niets verzonden: de planner van EspoCRM (cron) heeft niet meer gedraaid sinds {date}. Een beheerder moet controleren of cron elke minuut draait (Beheer → Geplande taken).",
-        "issueNeverRun": "Er is nog niets verzonden: de planner van EspoCRM (cron) heeft de verzendtaak nog nooit uitgevoerd. Een beheerder moet controleren of cron elke minuut draait (Beheer → Geplande taken)."
+        "issueNeverRun": "Er is nog niets verzonden: de planner van EspoCRM (cron) heeft de verzendtaak nog nooit uitgevoerd. Een beheerder moet controleren of cron elke minuut draait (Beheer → Geplande taken).",
+        "personalSendingOff": "De beheerder heeft verzenden vanuit een persoonlijk e-mailaccount uitgeschakeld."
     }
 }

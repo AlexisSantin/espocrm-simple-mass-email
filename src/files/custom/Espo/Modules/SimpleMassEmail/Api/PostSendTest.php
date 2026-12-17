@@ -35,6 +35,7 @@ use Espo\Core\Exceptions\NotFound;
 use Espo\Entities\User;
 use Espo\Modules\Crm\Entities\MassEmail;
 use Espo\Modules\Crm\Tools\MassEmail\Service;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Accounts;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\TestSender;
 use Espo\ORM\EntityManager;
@@ -52,6 +53,7 @@ class PostSendTest implements Action
         private Accounts $accounts,
         private Service $service,
         private TestSender $testSender,
+        private Options $options,
     ) {}
 
     public function process(Request $request): Response
@@ -80,6 +82,13 @@ class PostSendTest implements Action
             throw Forbidden::createWithBody(
                 'Only the owner of the email account can send from it.',
                 Body::create()->withMessageTranslation('notAccountOwner', 'SimpleMassEmail')
+            );
+        }
+
+        if (!$this->options->isPersonalSendingOn()) {
+            throw Forbidden::createWithBody(
+                'Sending from a personal mailbox is turned off.',
+                Body::create()->withMessageTranslation('personalSendingOff', 'SimpleMassEmail')
             );
         }
 

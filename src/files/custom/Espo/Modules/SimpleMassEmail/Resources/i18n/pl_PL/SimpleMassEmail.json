@@ -32,6 +32,7 @@
         "issueCronDisabled": "Nic nie może zostać wysłane: harmonogram EspoCRM (cron) jest wyłączony. Administrator musi go włączyć w Administracja → Ustawienia.",
         "issueJobInactive": "Nic nie może zostać wysłane: zadanie wysyłki Simple Mass Email nie jest aktywne. Administrator musi je włączyć w Administracja → Zaplanowane zadania.",
         "issueNotRunning": "Nic jeszcze nie wyszło: harmonogram EspoCRM (cron) nie działał od {date}. Administrator musi sprawdzić, czy cron uruchamia się co minutę (Administracja → Zaplanowane zadania).",
-        "issueNeverRun": "Nic jeszcze nie wyszło: harmonogram EspoCRM (cron) nigdy nie uruchomił zadania wysyłki. Administrator musi sprawdzić, czy cron uruchamia się co minutę (Administracja → Zaplanowane zadania)."
+        "issueNeverRun": "Nic jeszcze nie wyszło: harmonogram EspoCRM (cron) nigdy nie uruchomił zadania wysyłki. Administrator musi sprawdzić, czy cron uruchamia się co minutę (Administracja → Zaplanowane zadania).",
+        "personalSendingOff": "Administrator wyłączył wysyłkę z osobistego konta pocztowego."
     }
 }

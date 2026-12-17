@@ -1,0 +1,14 @@
+{
+    "email": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/simpleMassEmail",
+                "label": "Simple Mass Email",
+                "iconClass": "fas fa-paper-plane",
+                "description": "simpleMassEmail",
+                "recordView": "simple-mass-email:views/admin/settings"
+            }
+        ]
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "viewSetupHandlers": {
+        "record/edit": [
+            "__APPEND__",
+            "simple-mass-email:handlers/preferences-edit"
+        ]
+    }
+}

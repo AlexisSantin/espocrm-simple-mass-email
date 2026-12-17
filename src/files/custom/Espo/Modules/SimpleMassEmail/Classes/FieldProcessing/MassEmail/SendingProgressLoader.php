@@ -28,6 +28,7 @@ use Espo\Core\FieldProcessing\Loader\Params;
 use Espo\Core\Utils\Config;
 use Espo\Modules\Crm\Entities\EmailQueueItem;
 use Espo\Modules\Crm\Entities\MassEmail;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Runner;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\SendLog;
 use Espo\ORM\Entity;
@@ -50,6 +51,7 @@ class SendingProgressLoader implements Loader
         private EntityManager $entityManager,
         private SendLog $sendLog,
         private Config $config,
+        private Options $options,
     ) {}
 
     public function process(Entity $entity, Params $params): void
@@ -72,7 +74,10 @@ class SendingProgressLoader implements Loader
         $this->addSchedulerIssue($entity, $progress);
 
         if ($accountId) {
-            $limit = max(1, (int) $entity->get('dailyLimit'));
+            $limit = $this->options->getEffectiveDailyLimit($entity->get('dailyLimit'));
+
+            // The limit the job applies: the administrator's one when users may not change it.
+            $entity->set('dailyLimit', $limit);
 
             $progress->limit = $limit;
             $progress->usedInWindow = $this->sendLog->countInWindow($accountId);

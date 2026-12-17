@@ -29,12 +29,18 @@ use Espo\Core\Record\Hook\SaveHook;
 use Espo\Entities\User;
 use Espo\Modules\Crm\Entities\Campaign;
 use Espo\Modules\Crm\Entities\MassEmail;
+use Espo\Modules\SimpleMassEmail\Tools\Options;
 use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Accounts;
+use Espo\Modules\SimpleMassEmail\Tools\PersonalSending\Runner;
 use Espo\ORM\Entity;
 
 /**
  * A personal account sends in the name of its owner: only the owner can use it. Anyone else who
  * can edit the mass email can only stop it, by setting it back to Draft.
+ *
+ * When the administrator turns sending from a personal mailbox off, no mass email can take a
+ * personal account or start sending from one; those already sending go on. When users may not
+ * change the limit per 24 hours, the administrator's limit is stored.
  *
  * @implements SaveHook<MassEmail>
  */
@@ -42,10 +48,17 @@ class CheckPersonalSending implements SaveHook
 {
     private const IGNORED_ATTRIBUTES = ['status', 'modifiedAt', 'modifiedById', 'modifiedByName'];
     private const LIST_ATTRIBUTES = ['targetListsIds', 'excludingTargetListsIds'];
+    private const SENT_STATUSES = [
+        MassEmail::STATUS_PENDING,
+        MassEmail::STATUS_IN_PROCESS,
+        Runner::STATUS_SENDING,
+        Runner::STATUS_THROTTLED,
+    ];
 
     public function __construct(
         private User $user,
         private Accounts $accounts,
+        private Options $options,
     ) {}
 
     /**
@@ -73,8 +86,19 @@ class CheckPersonalSending implements SaveHook
             return;
         }
 
+        if (!$this->options->isPersonalSendingOn() && $this->isStarted($entity)) {
+            throw Forbidden::createWithBody(
+                'Sending from a personal mailbox is turned off.',
+                Body::create()->withMessageTranslation('personalSendingOff', 'SimpleMassEmail')
+            );
+        }
+
         if (!$this->accounts->isOwnedBy($accountId, $this->user) || !$this->accounts->findUsable($accountId)) {
             throw new Forbidden("The email account cannot be used.");
+        }
+
+        if (!$this->options->isDailyLimitUserEditable()) {
+            $entity->set('dailyLimit', $this->options->getDailyLimit());
         }
 
         if ((int) $entity->get('dailyLimit') < 1) {
@@ -85,6 +109,19 @@ class CheckPersonalSending implements SaveHook
         if ($entity->getCampaign()?->getType() === Campaign::TYPE_INFORMATIONAL_EMAIL) {
             throw new Forbidden("A personal email account cannot send an informational campaign.");
         }
+    }
+
+    /**
+     * Whether the personal account is new to the mass email, or the mass email starts sending.
+     */
+    private function isStarted(MassEmail $entity): bool
+    {
+        if ($entity->isNew() || $entity->isAttributeChanged('emailAccountId')) {
+            return true;
+        }
+
+        return in_array($entity->getStatus(), self::SENT_STATUSES, true) &&
+            !in_array($entity->getFetched('status'), self::SENT_STATUSES, true);
     }
 
     private function isOnlyStopped(MassEmail $entity): bool

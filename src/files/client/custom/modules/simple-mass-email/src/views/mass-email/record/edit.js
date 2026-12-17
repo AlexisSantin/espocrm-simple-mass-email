@@ -36,8 +36,12 @@ import {
     getDefaultSendAt,
     isFuture,
 } from 'simple-mass-email:views/mass-email/helpers/sending';
+import {
+    getDailyLimit,
+    getDefaultDailyLimit,
+    isDailyLimitUserEditable,
+} from 'simple-mass-email:helpers/options';
 
-const DEFAULT_DAILY_LIMIT = 45;
 const BODY_MIN_HEIGHT = 300;
 
 class SimpleMassEmailEditView extends MassEmailEditView {
@@ -220,6 +224,14 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             this.model.set('status', 'Draft');
         }
 
+        /** @private Users may change the limit of a personal mailbox (else the administrator's applies). */
+        this.isLimitEditable = isDailyLimitUserEditable(this.getConfig());
+
+        if (this.model.isNew() || (this.isPersonal() && !this.isLimitEditable)) {
+            // The user's own limit, else the administrator's, instead of the field's default.
+            this.model.set('dailyLimit', this.getLimitForNew());
+        }
+
         this.addActionHandler('sendTest', () => this.actionSendTest());
         this.addActionHandler('send', () => this.actionSend());
         this.addHandler('change', 'input[name="sendWhen"]', (e, element) => this.setSendWhen(element.value));
@@ -253,7 +265,8 @@ class SimpleMassEmailEditView extends MassEmailEditView {
 
         this.fieldNameList.forEach(name => {
             // The sender of a personal account is the account itself.
-            const readOnly = name === 'fromAddress' && this.isPersonal();
+            const readOnly = (name === 'fromAddress' && this.isPersonal()) ||
+                (name === 'dailyLimit' && !this.isLimitEditable);
 
             // A number field cannot go through the parent's render: its input is not there yet.
             // Like the others, it is rendered by afterRender.
@@ -475,6 +488,17 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         return !!this.model.get('emailAccountId');
     }
 
+    /**
+     * The limit per 24 hours a personal mailbox gets: the user's own one, else the administrator's.
+     *
+     * @return {number}
+     */
+    getLimitForNew() {
+        return this.isLimitEditable ?
+            getDailyLimit(this.getConfig(), this.getPreferences()) :
+            getDefaultDailyLimit(this.getConfig());
+    }
+
     isCampaignRequired() {
         return !this.getUser().isAdmin() && this.getAcl().getLevel('Campaign', 'edit') !== 'all';
     }
@@ -511,7 +535,7 @@ class SimpleMassEmailEditView extends MassEmailEditView {
         this.model.set({
             fromAddress: account?.emailAddress,
             fromName: account?.fromName || this.model.get('fromName'),
-            dailyLimit: this.model.get('dailyLimit') || DEFAULT_DAILY_LIMIT,
+            dailyLimit: this.isLimitEditable && this.model.get('dailyLimit') || this.getLimitForNew(),
         });
 
         await fromAddressView.setReadOnly();
@@ -852,7 +876,8 @@ class SimpleMassEmailEditView extends MassEmailEditView {
             return;
         }
 
-        const limit = this.isPersonal() ? this.getView('dailyLimitField').fetch().dailyLimit : null;
+        const limit = !this.isPersonal() ? null :
+            this.isLimitEditable ? this.getView('dailyLimitField').fetch().dailyLimit : this.getLimitForNew();
 
         Ui.confirm(getSendNowMessage(this, limit), {
             confirmText: this.translate('Send now', 'labels', 'SimpleMassEmail'),

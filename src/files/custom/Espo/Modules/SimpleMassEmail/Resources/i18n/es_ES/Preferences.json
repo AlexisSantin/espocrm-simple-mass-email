@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Límite de correos masivos cada 24 horas"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Para los correos masivos enviados desde su cuenta de correo personal: el número máximo de correos que envía en cualquier periodo de 24 horas. Los nuevos correos masivos empiezan con este límite. Vacíe el campo para volver a seguir el límite del administrador."
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limite de e-mails em massa a cada 24 horas"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Para os e-mails em massa enviados a partir da sua conta de e-mail pessoal: o número máximo de e-mails que ela envia em qualquer período de 24 horas. Os novos e-mails em massa começam com este limite. Esvazie o campo para voltar a seguir o limite do administrador."
+    }
+}

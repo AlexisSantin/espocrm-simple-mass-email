@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limite des emails groupés sur 24 heures"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Pour les emails groupés envoyés depuis votre compte email personnel : le nombre maximum d'emails envoyés sur toute période de 24 heures. Les nouveaux emails groupés partent avec cette limite. Videz le champ pour suivre à nouveau la limite de l'administrateur."
+    }
+}

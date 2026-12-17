@@ -32,6 +32,7 @@
         "issueCronDisabled": "Non può partire nulla: il pianificatore di EspoCRM (cron) è disattivato. Un amministratore deve attivarlo in Amministrazione → Impostazioni.",
         "issueJobInactive": "Non può partire nulla: il job di invio di Simple Mass Email non è attivo. Un amministratore deve attivarlo in Amministrazione → Job pianificati.",
         "issueNotRunning": "Non è ancora partito nulla: il pianificatore di EspoCRM (cron) non è stato eseguito dal {date}. Un amministratore deve verificare che il cron venga eseguito ogni minuto (Amministrazione → Job pianificati).",
-        "issueNeverRun": "Non è ancora partito nulla: il pianificatore di EspoCRM (cron) non ha mai eseguito il job di invio. Un amministratore deve verificare che il cron venga eseguito ogni minuto (Amministrazione → Job pianificati)."
+        "issueNeverRun": "Non è ancora partito nulla: il pianificatore di EspoCRM (cron) non ha mai eseguito il job di invio. Un amministratore deve verificare che il cron venga eseguito ogni minuto (Amministrazione → Job pianificati).",
+        "personalSendingOff": "L'amministratore ha disattivato l'invio da un account email personale."
     }
 }

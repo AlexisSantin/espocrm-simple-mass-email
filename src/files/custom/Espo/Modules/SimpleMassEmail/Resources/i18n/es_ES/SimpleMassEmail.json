@@ -32,6 +32,7 @@
         "issueCronDisabled": "No puede salir nada: el planificador de EspoCRM (cron) está desactivado. Un administrador debe activarlo en Administración → Configuración.",
         "issueJobInactive": "No puede salir nada: la tarea de envío de Simple Mass Email no está activa. Un administrador debe activarla en Administración → Tareas programadas.",
         "issueNotRunning": "Aún no ha salido nada: el planificador de EspoCRM (cron) no se ejecuta desde el {date}. Un administrador debe comprobar que el cron se ejecuta cada minuto (Administración → Tareas programadas).",
-        "issueNeverRun": "Aún no ha salido nada: el planificador de EspoCRM (cron) nunca ha ejecutado la tarea de envío. Un administrador debe comprobar que el cron se ejecuta cada minuto (Administración → Tareas programadas)."
+        "issueNeverRun": "Aún no ha salido nada: el planificador de EspoCRM (cron) nunca ha ejecutado la tarea de envío. Un administrador debe comprobar que el cron se ejecuta cada minuto (Administración → Tareas programadas).",
+        "personalSendingOff": "El administrador ha desactivado el envío desde una cuenta de correo personal."
     }
 }

@@ -20,11 +20,13 @@
  ************************************************************************/
 
 /**
- * Adds the personal email accounts of the current user to the SMTP choice.
+ * Adds the personal email accounts of the current user to the SMTP choice, when the administrator
+ * allows sending from a personal mailbox.
  */
 
 import SmtpAccountFieldView from 'crm:views/mass-email/fields/smtp-account';
 import Ajax from 'ajax';
+import {isPersonalSendingOn} from 'simple-mass-email:helpers/options';
 
 const PREFIX = 'emailAccount:';
 
@@ -40,7 +42,7 @@ class SimpleMassEmailSmtpAccountFieldView extends SmtpAccountFieldView {
         const canEdit = this.getAcl().checkScope('MassEmail', 'create') ||
             this.getAcl().checkScope('MassEmail', 'edit');
 
-        if (!this.isEditMode() || !canEdit) {
+        if (!this.isEditMode() || !canEdit || !isPersonalSendingOn(this.getConfig())) {
             return;
         }
 

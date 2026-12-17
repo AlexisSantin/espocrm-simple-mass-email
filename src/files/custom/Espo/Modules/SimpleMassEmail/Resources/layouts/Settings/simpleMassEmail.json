@@ -1,0 +1,33 @@
+[
+    {
+        "label": "Activation",
+        "rows": [
+            [
+                {
+                    "name": "simpleMassEmailEnabled"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "simpleMassEmailPersonal",
+        "label": "Personal email accounts",
+        "rows": [
+            [
+                {
+                    "name": "simpleMassEmailPersonalSending"
+                },
+                false
+            ],
+            [
+                {
+                    "name": "simpleMassEmailDailyLimit"
+                },
+                {
+                    "name": "simpleMassEmailDailyLimitUserEditable"
+                }
+            ]
+        ]
+    }
+]

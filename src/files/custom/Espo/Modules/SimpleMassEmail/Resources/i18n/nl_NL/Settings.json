@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Activering",
+        "Personal email accounts": "Persoonlijke e-mailaccounts"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Simple Mass Email inschakelen",
+        "simpleMassEmailPersonalSending": "Verzenden vanuit een persoonlijk e-mailaccount toestaan",
+        "simpleMassEmailDailyLimit": "Verzendlimiet per 24 uur",
+        "simpleMassEmailDailyLimitUserEditable": "Gebruikers kunnen dit wijzigen"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Uitgeschakeld worden verzamel-e-mails geschreven en verzonden met de eigen formulieren en taak van EspoCRM, en verdwijnt de limiet uit de Voorkeuren van de gebruikers. Verzamel-e-mails die al worden verzonden, gaan door tot ze klaar zijn.",
+        "simpleMassEmailPersonalSending": "Laat elke gebruiker een verzamel-e-mail verzenden vanuit zijn eigen persoonlijke e-mailaccount, binnen een verzendlimiet per 24 uur. Uitgeschakeld kunnen alleen het systeemaccount en de groepsaccounts verzenden. Verzamel-e-mails die al vanuit een persoonlijk account worden verzonden, gaan door: zet ze terug op Concept om ze te stoppen.",
+        "simpleMassEmailDailyLimit": "Maximaal aantal e-mails dat een persoonlijk e-mailaccount verstuurt in elke periode van 24 uur, alle verzamel-e-mails en tests inbegrepen. Houd wat marge onder de limiet van de e-mailprovider. Deze waarde geldt voor elke gebruiker die geen andere heeft gekozen.",
+        "simpleMassEmailDailyLimitUserEditable": "Toont de limiet in de Voorkeuren van elke gebruiker (bij de e-mailvoorkeuren) en in elke verzamel-e-mail. Een gebruiker die niets heeft gekozen, volgt uw waarde, ook nadat u die wijzigt. Niet aangevinkt geldt uw waarde voor iedereen, ook voor verzamel-e-mails die al worden verzonden."
+    }
+}

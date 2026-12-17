@@ -32,6 +32,7 @@
         "issueCronDisabled": "Nichts kann gesendet werden: Der Planer von EspoCRM (Cron) ist deaktiviert. Ein Administrator muss ihn unter Administration → Einstellungen aktivieren.",
         "issueJobInactive": "Nichts kann gesendet werden: Der Versandjob von Simple Mass Email ist nicht aktiv. Ein Administrator muss ihn unter Administration → Geplante Jobs aktivieren.",
         "issueNotRunning": "Noch nichts gesendet: Der Planer von EspoCRM (Cron) ist seit {date} nicht gelaufen. Ein Administrator muss prüfen, ob Cron jede Minute läuft (Administration → Geplante Jobs).",
-        "issueNeverRun": "Noch nichts gesendet: Der Planer von EspoCRM (Cron) hat den Versandjob noch nie gestartet. Ein Administrator muss prüfen, ob Cron jede Minute läuft (Administration → Geplante Jobs)."
+        "issueNeverRun": "Noch nichts gesendet: Der Planer von EspoCRM (Cron) hat den Versandjob noch nie gestartet. Ein Administrator muss prüfen, ob Cron jede Minute läuft (Administration → Geplante Jobs).",
+        "personalSendingOff": "Der Administrator hat den Versand über ein persönliches E-Mail-Konto deaktiviert."
     }
 }

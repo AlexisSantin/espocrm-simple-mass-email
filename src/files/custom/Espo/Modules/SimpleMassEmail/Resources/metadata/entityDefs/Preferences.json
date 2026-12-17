@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": {
+            "type": "int",
+            "min": 1,
+            "view": "simple-mass-email:views/preferences/fields/daily-limit",
+            "tooltip": true
+        }
+    }
+}

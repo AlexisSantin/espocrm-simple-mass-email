@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Aktywacja",
+        "Personal email accounts": "Osobiste konta pocztowe"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Włącz Simple Mass Email",
+        "simpleMassEmailPersonalSending": "Zezwalaj na wysyłkę z osobistego konta pocztowego",
+        "simpleMassEmailDailyLimit": "Limit wysyłki na 24 godziny",
+        "simpleMassEmailDailyLimitUserEditable": "Użytkownicy mogą to zmienić"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Po wyłączeniu wiadomości masowe są pisane i wysyłane za pomocą własnych formularzy i zadania EspoCRM, a limit znika z Preferencji użytkowników. Wiadomości masowe, które są już wysyłane, są kontynuowane do końca.",
+        "simpleMassEmailPersonalSending": "Pozwala każdemu użytkownikowi wysłać wiadomość masową z własnego osobistego konta pocztowego, w ramach limitu wysyłki na 24 godziny. Po wyłączeniu wysyłać mogą tylko konto systemowe i konta grupowe. Wiadomości masowe, które są już wysyłane z konta osobistego, są kontynuowane: przywróć im status Szkic, aby je zatrzymać.",
+        "simpleMassEmailDailyLimit": "Maksymalna liczba wiadomości, które osobiste konto pocztowe wysyła w dowolnym okresie 24 godzin, łącznie ze wszystkimi wiadomościami masowymi i testami. Zostaw zapas poniżej limitu dostawcy poczty. Ta wartość dotyczy każdego użytkownika, który nie wybrał innej.",
+        "simpleMassEmailDailyLimitUserEditable": "Pokazuje limit w Preferencjach każdego użytkownika (przy preferencjach poczty) i w każdej wiadomości masowej. Użytkownik, który niczego nie wybrał, korzysta z Twojej wartości, także po jej zmianie. Po odznaczeniu Twoja wartość dotyczy wszystkich, także wiadomości masowych, które są już wysyłane."
+    }
+}

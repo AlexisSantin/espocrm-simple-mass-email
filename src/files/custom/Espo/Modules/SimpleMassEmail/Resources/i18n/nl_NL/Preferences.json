@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Limiet voor verzamel-e-mails per 24 uur"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "Voor verzamel-e-mails vanuit uw persoonlijke e-mailaccount: het maximale aantal e-mails dat het verstuurt in elke periode van 24 uur. Nieuwe verzamel-e-mails beginnen met deze limiet. Maak het veld leeg om weer de limiet van de beheerder te volgen."
+    }
+}

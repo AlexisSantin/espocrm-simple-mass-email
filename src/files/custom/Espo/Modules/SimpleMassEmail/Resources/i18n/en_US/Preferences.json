@@ -1,0 +1,8 @@
+{
+    "fields": {
+        "simpleMassEmailDailyLimit": "Mass email limit per 24 hours"
+    },
+    "tooltips": {
+        "simpleMassEmailDailyLimit": "For mass emails sent from your personal email account: the most emails it sends over any 24-hour period. New mass emails start with this limit. Empty the field to follow the administrator's limit again."
+    }
+}

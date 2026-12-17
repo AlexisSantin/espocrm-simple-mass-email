@@ -1,0 +1,25 @@
+{
+    "fields": {
+        "simpleMassEmailEnabled": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "simpleMassEmailPersonalSending": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "simpleMassEmailDailyLimit": {
+            "type": "int",
+            "min": 1,
+            "default": 45,
+            "tooltip": true
+        },
+        "simpleMassEmailDailyLimitUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        }
+    }
+}

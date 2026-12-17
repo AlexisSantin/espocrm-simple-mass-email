@@ -1,0 +1,18 @@
+{
+    "labels": {
+        "Activation": "Activation",
+        "Personal email accounts": "Comptes email personnels"
+    },
+    "fields": {
+        "simpleMassEmailEnabled": "Activer Simple Mass Email",
+        "simpleMassEmailPersonalSending": "Autoriser l'envoi depuis un compte email personnel",
+        "simpleMassEmailDailyLimit": "Limite d'envoi sur 24 heures",
+        "simpleMassEmailDailyLimitUserEditable": "Modifiable par les utilisateurs"
+    },
+    "tooltips": {
+        "simpleMassEmailEnabled": "Désactivé, les emails groupés s'écrivent et partent avec les formulaires et la tâche d'EspoCRM, et la limite disparaît des Préférences des utilisateurs. Les emails groupés déjà en cours d'envoi continuent jusqu'au bout.",
+        "simpleMassEmailPersonalSending": "Permet à chaque utilisateur d'envoyer un email groupé depuis son propre compte email personnel, dans une limite d'envoi sur 24 heures. Désactivé, seuls le compte système et les comptes de groupe peuvent envoyer. Les emails groupés déjà en cours d'envoi depuis un compte personnel continuent : repassez-les en Brouillon pour les arrêter.",
+        "simpleMassEmailDailyLimit": "Nombre maximum d'emails envoyés par un compte email personnel sur toute période de 24 heures, tous emails groupés et tests compris. Gardez une marge sous la limite du fournisseur. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "simpleMassEmailDailyLimitUserEditable": "Affiche la limite dans les Préférences de chaque utilisateur (avec les préférences email) et sur chaque email groupé. Un utilisateur qui n'a rien choisi suit votre valeur, même après un changement. Décoché, votre valeur s'applique à tous, y compris aux emails groupés déjà en cours d'envoi."
+    }
+}
